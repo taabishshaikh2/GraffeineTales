@@ -16,7 +16,7 @@
           "type": "banner",
           "settings": {
             "image": "shopify://shop_images/1.jpg",
-            "mobile_image": "shopify://shop_images/1_4328b9f9-d8f0-47a8-8388-d3719b07bec3.jpg",
+            "mobile_image": "shopify://shop_images/HeroBanner1.png",
             "link": "",
             "image_description": "",
             "eyebrow": "",
@@ -35,7 +35,7 @@
           "type": "banner",
           "settings": {
             "image": "shopify://shop_images/4.jpg",
-            "mobile_image": "shopify://shop_images/4_48f6956f-ba0b-45b6-8936-c3497a294147.jpg",
+            "mobile_image": "shopify://shop_images/HeroBanner4.png",
             "link": "",
             "image_description": "",
             "eyebrow": "",
@@ -54,7 +54,7 @@
           "type": "banner",
           "settings": {
             "image": "shopify://shop_images/2.jpg",
-            "mobile_image": "shopify://shop_images/2_a60d4d29-dd8f-451f-90d3-a7b58a086c49.jpg",
+            "mobile_image": "shopify://shop_images/Herobanner2.png",
             "link": "shopify://collections/stickers",
             "image_description": "",
             "eyebrow": "",
@@ -105,7 +105,9 @@
         "show_content": false,
         "show_arrows": false,
         "arrow_background": "#7d6a6a",
-        "arrow_color": "#ffffff"
+        "arrow_color": "#ffffff",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "categories_grid": {
@@ -207,7 +209,9 @@
         "button_radius_mobile": "subtle",
         "button_radius_mobile_custom": 8,
         "padding_top": 24,
-        "padding_bottom": 16
+        "padding_bottom": 16,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "new_launch": {
@@ -301,7 +305,9 @@
         "show_quick_view": false,
         "show_ratings": true,
         "show_compare_price": true,
-        "show_discount": true
+        "show_discount": true,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "built_with_heart": {
@@ -350,7 +356,9 @@
         "show_quick_view": true,
         "show_ratings": true,
         "show_compare_price": true,
-        "show_discount": true
+        "show_discount": true,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "catalogue": {
@@ -444,7 +452,9 @@
         "show_quick_view": true,
         "show_ratings": true,
         "show_compare_price": true,
-        "show_discount": true
+        "show_discount": true,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "about_story": {
@@ -507,7 +517,9 @@
         "founder_image_fit": "cover",
         "dialog_heading": "The Story Behind Graffeine Tales",
         "dialog_intro": "",
-        "close_label": "Close story"
+        "close_label": "Close story",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "stories_reels": {
