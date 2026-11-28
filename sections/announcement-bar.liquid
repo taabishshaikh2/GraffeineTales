@@ -1,3 +1,4 @@
+{% render 'section-font-overrides', section: section %}
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 
@@ -168,7 +169,9 @@
   "max_blocks": 12,
   "class": "announcement-bar-section",
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "settings": [
     {
@@ -186,13 +189,13 @@
       "unit": "s",
       "label": "t:sections.announcement-bar.settings.change_slides_speed.label",
       "default": 5
-    },    
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-4"
-    },  
+    },
     {
       "type": "checkbox",
       "id": "show_line_separator",
@@ -205,8 +208,8 @@
     },
     {
       "type": "paragraph",
-         "content": "t:sections.announcement-bar.settings.paragraph.content"
-    },             
+      "content": "t:sections.announcement-bar.settings.paragraph.content"
+    },
     {
       "type": "checkbox",
       "id": "show_social",
@@ -227,6 +230,92 @@
       "default": false,
       "label": "t:sections.announcement-bar.settings.enable_language_selector.label",
       "info": "t:sections.announcement-bar.settings.enable_language_selector.info"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_font",
+      "label": "Display / Headlines font",
+      "info": "Overrides the theme Display / Headlines font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Heading Picker"
+        }
+      ],
+      "default": "theme_default"
+    },
+    {
+      "type": "select",
+      "id": "section_body_font",
+      "label": "Body / Interface font",
+      "info": "Overrides the theme Body / Interface font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Body Picker"
+        }
+      ],
+      "default": "theme_default"
     }
   ],
   "blocks": [

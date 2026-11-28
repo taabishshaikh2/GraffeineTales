@@ -1,0 +1,18 @@
+{%- liquid
+  case choice
+    when 'dm_serif'
+      echo "'DM Serif Display', Georgia, serif"
+    when 'playfair'
+      echo "'Playfair Display', Georgia, serif"
+    when 'dm_sans'
+      echo "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    when 'quicksand'
+      echo "'Quicksand', sans-serif"
+    when 'poppins'
+      echo "'Poppins', sans-serif"
+    when 'custom_picker'
+      echo picker_font.family | append: ', ' | append: picker_font.fallback_families
+    else
+      echo "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+  endcase
+-%}

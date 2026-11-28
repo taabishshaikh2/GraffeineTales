@@ -1,3 +1,4 @@
+{% render 'section-font-overrides', section: section %}
 {% liquid
  assign category_entries = '|'
  assign category_count = 0
@@ -227,8 +228,14 @@
       "id": "button_style",
       "label": "Button style",
       "options": [
-        { "value": "primary", "label": "Primary" },
-        { "value": "secondary", "label": "Secondary" }
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        }
       ],
       "default": "primary"
     },
@@ -237,10 +244,22 @@
       "id": "button_radius_desktop",
       "label": "Desktop corner rounding",
       "options": [
-        { "value": "round", "label": "Pill / Fully round" },
-        { "value": "subtle", "label": "Subtle round (8px)" },
-        { "value": "square", "label": "Square (0px)" },
-        { "value": "custom", "label": "Custom pixel size" }
+        {
+          "value": "round",
+          "label": "Pill / Fully round"
+        },
+        {
+          "value": "subtle",
+          "label": "Subtle round (8px)"
+        },
+        {
+          "value": "square",
+          "label": "Square (0px)"
+        },
+        {
+          "value": "custom",
+          "label": "Custom pixel size"
+        }
       ],
       "default": "subtle"
     },
@@ -259,10 +278,22 @@
       "id": "button_radius_mobile",
       "label": "Mobile corner rounding",
       "options": [
-        { "value": "round", "label": "Pill / Fully round" },
-        { "value": "subtle", "label": "Subtle round (8px)" },
-        { "value": "square", "label": "Square (0px)" },
-        { "value": "custom", "label": "Custom pixel size" }
+        {
+          "value": "round",
+          "label": "Pill / Fully round"
+        },
+        {
+          "value": "subtle",
+          "label": "Subtle round (8px)"
+        },
+        {
+          "value": "square",
+          "label": "Square (0px)"
+        },
+        {
+          "value": "custom",
+          "label": "Custom pixel size"
+        }
       ],
       "default": "subtle"
     },
@@ -295,6 +326,92 @@
       "step": 4,
       "unit": "px",
       "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_font",
+      "label": "Display / Headlines font",
+      "info": "Overrides the theme Display / Headlines font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Heading Picker"
+        }
+      ],
+      "default": "theme_default"
+    },
+    {
+      "type": "select",
+      "id": "section_body_font",
+      "label": "Body / Interface font",
+      "info": "Overrides the theme Body / Interface font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Body Picker"
+        }
+      ],
+      "default": "theme_default"
     }
   ],
   "blocks": [

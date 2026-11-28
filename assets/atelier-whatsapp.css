@@ -112,7 +112,7 @@
   transform: translateY(-50%) translateX(-6px);
   background: #2b2523;
   color: #ffffff;
-  font: 500 12px/1 'Inter', sans-serif;
+  font: 500 12px/1 var(--font-body-family, sans-serif);
   letter-spacing: 0.02em;
   padding: 6px 12px;
   border-radius: 8px;

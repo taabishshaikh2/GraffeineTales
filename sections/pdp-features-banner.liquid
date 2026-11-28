@@ -1,3 +1,4 @@
+{% render 'section-font-overrides', section: section %}
 {% style %}#shopify-section-{{ section.id }} { display: none !important; }{% endstyle %}
 {{ 'atelier-pdp-icons.css' | asset_url | stylesheet_tag }}
 
@@ -59,7 +60,10 @@
   "tag": "section",
   "class": "section-pdp-features",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -158,9 +162,18 @@
       "id": "columns_desktop",
       "label": "Desktop columns",
       "options": [
-        { "value": "2", "label": "2 columns" },
-        { "value": "3", "label": "3 columns" },
-        { "value": "4", "label": "4 columns" }
+        {
+          "value": "2",
+          "label": "2 columns"
+        },
+        {
+          "value": "3",
+          "label": "3 columns"
+        },
+        {
+          "value": "4",
+          "label": "4 columns"
+        }
       ],
       "default": "4"
     },
@@ -169,8 +182,14 @@
       "id": "columns_mobile",
       "label": "Mobile columns",
       "options": [
-        { "value": "2", "label": "2 columns" },
-        { "value": "4", "label": "4 columns" }
+        {
+          "value": "2",
+          "label": "2 columns"
+        },
+        {
+          "value": "4",
+          "label": "4 columns"
+        }
       ],
       "default": "2"
     },
@@ -227,6 +246,92 @@
       "step": 2,
       "default": 16,
       "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_font",
+      "label": "Display / Headlines font",
+      "info": "Overrides the theme Display / Headlines font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Heading Picker"
+        }
+      ],
+      "default": "theme_default"
+    },
+    {
+      "type": "select",
+      "id": "section_body_font",
+      "label": "Body / Interface font",
+      "info": "Overrides the theme Body / Interface font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Body Picker"
+        }
+      ],
+      "default": "theme_default"
     }
   ],
   "blocks": [
@@ -239,19 +344,58 @@
           "id": "icon",
           "label": "Icon",
           "options": [
-            { "value": "heart", "label": "Heart" },
-            { "value": "sparkles", "label": "Sparkles / Quality" },
-            { "value": "gift", "label": "Gift box" },
-            { "value": "leaf", "label": "Leaf / Eco" },
-            { "value": "bag", "label": "Shopping bag / Package" },
-            { "value": "shield", "label": "Security shield" },
-            { "value": "truck", "label": "Delivery truck" },
-            { "value": "clock", "label": "Clock / Fast dispatch" },
-            { "value": "check", "label": "Checkmark" },
-            { "value": "lock", "label": "Secure lock" },
-            { "value": "return", "label": "Easy return" },
-            { "value": "award", "label": "Award / Guarantee" },
-            { "value": "smile", "label": "Smile / Friendly" }
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "sparkles",
+              "label": "Sparkles / Quality"
+            },
+            {
+              "value": "gift",
+              "label": "Gift box"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf / Eco"
+            },
+            {
+              "value": "bag",
+              "label": "Shopping bag / Package"
+            },
+            {
+              "value": "shield",
+              "label": "Security shield"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery truck"
+            },
+            {
+              "value": "clock",
+              "label": "Clock / Fast dispatch"
+            },
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "lock",
+              "label": "Secure lock"
+            },
+            {
+              "value": "return",
+              "label": "Easy return"
+            },
+            {
+              "value": "award",
+              "label": "Award / Guarantee"
+            },
+            {
+              "value": "smile",
+              "label": "Smile / Friendly"
+            }
           ],
           "default": "heart"
         },

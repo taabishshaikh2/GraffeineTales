@@ -106,21 +106,54 @@
     "settings": [
       {
         "type": "header",
-        "content": "Global Store Typography"
+        "content": "Store Typography Style"
+      },
+      {
+        "type": "select",
+        "id": "heading_font_choice",
+        "label": "Display / Headlines font",
+        "info": "Used for hero titles and main section headlines.",
+        "options": [
+          { "value": "dm_serif", "label": "DM Serif Display (Editorial Serif)" },
+          { "value": "playfair", "label": "Playfair Display (Luxury Serif)" },
+          { "value": "inter", "label": "Inter (Clean Sans-Serif)" },
+          { "value": "dm_sans", "label": "DM Sans (Modern Sans-Serif)" },
+          { "value": "quicksand", "label": "Quicksand (Artisan / Geometric)" },
+          { "value": "poppins", "label": "Poppins (Geometric Sans-Serif)" },
+          { "value": "custom_picker", "label": "Custom (Use Heading Font Picker Below)" }
+        ],
+        "default": "dm_serif"
+      },
+      {
+        "type": "select",
+        "id": "body_font_choice",
+        "label": "Body / Interface font",
+        "info": "Used for navigation, product cards, product details, forms, and buttons.",
+        "options": [
+          { "value": "inter", "label": "Inter (Clean Sans-Serif)" },
+          { "value": "dm_sans", "label": "DM Sans (Modern Sans-Serif)" },
+          { "value": "poppins", "label": "Poppins (Geometric Sans-Serif)" },
+          { "value": "quicksand", "label": "Quicksand (Artisan / Geometric)" },
+          { "value": "dm_serif", "label": "DM Serif Display (Editorial Serif)" },
+          { "value": "playfair", "label": "Playfair Display (Luxury Serif)" },
+          { "value": "custom_picker", "label": "Custom (Use Body Font Picker Below)" }
+        ],
+        "default": "inter"
       },
       {
         "type": "checkbox",
         "id": "use_global_font",
         "label": "Use single unified font for the entire store",
-        "info": "When enabled, all headings, body text, navigation, and buttons across the store will share this same font.",
-        "default": true
+        "info": "Overrides Display and Body fonts above so all headings, body text, navigation, and buttons share one font.",
+        "default": false
       },
       {
         "type": "select",
         "id": "global_font_choice",
-        "label": "Global font selection",
+        "label": "Unified store font",
         "options": [
           { "value": "inter", "label": "Inter (Modern Clean Sans-Serif)" },
+          { "value": "dm_sans", "label": "DM Sans (Modern Interface Sans-Serif)" },
           { "value": "dm_serif", "label": "DM Serif Display (Editorial / Atelier Serif)" },
           { "value": "quicksand", "label": "Quicksand (Artisan / Geometric)" },
           { "value": "playfair", "label": "Playfair Display (Luxury Serif)" },

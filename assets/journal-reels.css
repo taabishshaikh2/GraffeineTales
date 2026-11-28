@@ -146,7 +146,7 @@
 }
 
 .atelier-reel__pill-title {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-body-family, sans-serif) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   line-height: 1.25 !important;
@@ -164,14 +164,14 @@
 }
 
 .atelier-reel__pill-current {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-body-family, sans-serif) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   color: #ffffff !important;
 }
 
 .atelier-reel__pill-compare {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-body-family, sans-serif) !important;
   font-size: 11px !important;
   color: rgba(255, 255, 255, 0.55) !important;
   text-decoration: line-through !important;

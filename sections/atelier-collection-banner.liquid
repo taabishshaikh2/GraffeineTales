@@ -1,3 +1,4 @@
+{% render 'section-font-overrides', section: section %}
 {{ 'atelier-collection-banner.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
@@ -220,7 +221,7 @@
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--gt-sand);
   color: var(--gt-logo-cream);
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-body-family, sans-serif);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -236,14 +237,13 @@
   box-shadow: 0 0 8px rgba(198, 181, 142, 0.8);
 }
 
-/* Title in Inter matching nav font */
+/* Title in Display / Headlines font */
 .atelier-col-hero__title {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 700;
+  font-family: var(--font-heading-family, serif) !important;
+  font-weight: var(--font-heading-weight, 400);
   font-size: clamp(2.2rem, 3.8vw, 3.4rem);
   line-height: 1.15;
-  font-weight: 400;
   letter-spacing: -0.015em;
   color: #FFFFFF;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
@@ -253,7 +253,7 @@
 .atelier-col-hero__description {
   margin-top: 16px;
   max-width: 680px;
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-body-family, sans-serif);
   font-size: clamp(1.35rem, 1.6vw, 1.6rem);
   line-height: 1.6;
   font-weight: 400;
@@ -294,7 +294,7 @@
 }
 
 .atelier-col-nav__heading {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-body-family, sans-serif);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -408,8 +408,7 @@
   justify-content: center;
   background: linear-gradient(135deg, #E9DFC2 0%, #C6B58E 100%);
   color: var(--gt-deep-coffee);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 700;
+  font-family: var(--font-body-family, sans-serif) !important;
   font-size: 20px;
   font-weight: 500;
 }
@@ -417,7 +416,7 @@
 /* Tab Label / Title */
 .atelier-col-tab__title {
   margin-top: 10px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body-family, sans-serif);
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.35;
@@ -826,7 +825,7 @@
       })();
     </script>
   {%- elsif request.design_mode and show_tabs -%}
-    <div style="padding: 24px 20px; text-align: center; background: #F8F5ED; border-bottom: 1px dashed #C6B58E; font-family: 'Inter', -apple-system, sans-serif; color: #4D351D; font-size: 13px;">
+    <div style="padding: 24px 20px; text-align: center; background: #F8F5ED; border-bottom: 1px dashed #C6B58E; font-family: var(--font-body-family, sans-serif); color: #4D351D; font-size: 13px;">
       <strong>Circular Sub-Collection Tabs:</strong> Click <em>"+ Add"</em> next to <code>Collection Tabs</code> in Shopify Admin for this collection, or add <em>"Sub-Collection Tab"</em> blocks in the sidebar to preview tabs immediately.
     </div>
   {%- endif -%}
@@ -853,9 +852,18 @@
       "label": "Image Focal Position",
       "default": "center center",
       "options": [
-        { "value": "top center", "label": "Top Center" },
-        { "value": "center center", "label": "Center" },
-        { "value": "bottom center", "label": "Bottom Center" }
+        {
+          "value": "top center",
+          "label": "Top Center"
+        },
+        {
+          "value": "center center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom center",
+          "label": "Bottom Center"
+        }
       ]
     },
     {
@@ -894,8 +902,14 @@
       "label": "Text Alignment",
       "default": "center",
       "options": [
-        { "value": "center", "label": "Center" },
-        { "value": "left", "label": "Left" }
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
       ]
     },
     {
@@ -951,6 +965,92 @@
       "unit": "px",
       "label": "Mobile Circle Avatar Size",
       "default": 68
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_font",
+      "label": "Display / Headlines font",
+      "info": "Overrides the theme Display / Headlines font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Heading Picker"
+        }
+      ],
+      "default": "theme_default"
+    },
+    {
+      "type": "select",
+      "id": "section_body_font",
+      "label": "Body / Interface font",
+      "info": "Overrides the theme Body / Interface font for this section only.",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Use theme default"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "dm_sans",
+          "label": "DM Sans"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "quicksand",
+          "label": "Quicksand"
+        },
+        {
+          "value": "dm_serif",
+          "label": "DM Serif Display"
+        },
+        {
+          "value": "playfair",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "custom_picker",
+          "label": "Theme Body Picker"
+        }
+      ],
+      "default": "theme_default"
     }
   ],
   "blocks": [
@@ -988,10 +1088,18 @@
     {
       "name": "Atelier Collection Banner",
       "blocks": [
-        { "type": "subcollection_tab" },
-        { "type": "subcollection_tab" },
-        { "type": "subcollection_tab" },
-        { "type": "subcollection_tab" }
+        {
+          "type": "subcollection_tab"
+        },
+        {
+          "type": "subcollection_tab"
+        },
+        {
+          "type": "subcollection_tab"
+        },
+        {
+          "type": "subcollection_tab"
+        }
       ]
     }
   ]

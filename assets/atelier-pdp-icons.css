@@ -96,7 +96,7 @@
 }
 
 .atelier-trust-bar__text {
-  font-family: var(--font-body-family, 'Inter', sans-serif);
+  font-family: var(--font-body-family, sans-serif);
   font-size: var(--trust-bar-font-size, 10.5px);
   font-weight: 500;
   line-height: 1.25;
@@ -164,7 +164,7 @@
 }
 
 .atelier-perks-section__heading {
-  font-family: var(--font-heading-family, 'DM Serif Display', Georgia, serif);
+  font-family: var(--font-heading-family, serif);
   font-size: var(--perks-heading-size, 26px);
   font-weight: 400;
   color: var(--perks-heading-color, #363638);
@@ -228,7 +228,7 @@
 }
 
 .atelier-perks-card__text {
-  font-family: var(--font-body-family, 'Inter', sans-serif);
+  font-family: var(--font-body-family, sans-serif);
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.35;

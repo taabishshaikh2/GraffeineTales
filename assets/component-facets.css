@@ -80,7 +80,7 @@
 .facet-filters__label {
   display: block;
   color: #363638 !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--font-body-family, sans-serif) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   margin: 0 !important;
@@ -124,7 +124,7 @@
 .mobile-facets__sort .select__select {
   border: none !important;
   border-radius: 8px !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--font-body-family, sans-serif) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   color: #363638 !important;

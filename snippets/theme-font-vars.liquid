@@ -1,0 +1,19 @@
+{%- liquid
+  if settings.use_global_font
+    assign head_choice = settings.global_font_choice | default: 'inter'
+    assign body_choice = settings.global_font_choice | default: 'inter'
+  else
+    assign head_choice = settings.heading_font_choice | default: 'dm_serif'
+    assign body_choice = settings.body_font_choice | default: 'inter'
+  endif
+-%}
+{%- capture head_fam -%}{%- render 'font-family-stack', choice: head_choice, picker_font: settings.type_header_font -%}{%- endcapture -%}
+{%- capture body_fam -%}{%- render 'font-family-stack', choice: body_choice, picker_font: settings.type_body_font -%}{%- endcapture -%}
+--font-body-family: {{ body_fam | strip }};
+--font-body-style: normal;
+--font-body-weight: 400;
+--font-body-weight-bold: 700;
+
+--font-heading-family: {{ head_fam | strip }};
+--font-heading-style: normal;
+--font-heading-weight: {% if head_choice == 'dm_serif' %}400{% else %}700{% endif %};

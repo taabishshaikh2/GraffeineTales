@@ -22,7 +22,7 @@ catalogue-filters {
   border: 1px solid #5a38251f;
   background: var(--catalogue-filter-background);
   color: var(--catalogue-filter-text);
-  font: 600 12px/1.4 'Inter', sans-serif;
+  font: 600 12px/1.4 var(--font-body-family, sans-serif);
   cursor: pointer;
   transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
   white-space: nowrap;

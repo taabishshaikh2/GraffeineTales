@@ -85,7 +85,7 @@
   z-index: 45;
   background-color: var(--ann-bg, #1E1814);
   color: var(--ann-color, #F8F5ED);
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-body-family, sans-serif);
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -214,7 +214,7 @@ atelier-header {
   display: block !important;
   width: 100% !important;
   pointer-events: none !important;
-  font-family: 'Inter', -apple-system, sans-serif !important;
+  font-family: var(--font-body-family, sans-serif) !important;
   color: var(--header-text, #363638) !important;
 }
 atelier-header * {
@@ -283,9 +283,9 @@ atelier-header button {
   height: auto !important;
 }
 .atelier-logo__text {
-  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-family: var(--font-heading-family, serif) !important;
   font-size: var(--logo-font-size, 20px) !important;
-  font-weight: 700 !important;
+  font-weight: var(--font-heading-weight, 400) !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
@@ -876,9 +876,9 @@ atelier-header button {
     height: auto !important;
   }
   .atelier-header__center .atelier-logo__text {
-    font-family: 'DM Serif Display', Georgia, serif !important;
+    font-family: var(--font-heading-family, serif) !important;
     font-size: var(--logo-font-size-mobile, 13px) !important;
-    font-weight: 700 !important;
+    font-weight: var(--font-heading-weight, 400) !important;
     letter-spacing: 0.08em !important;
     white-space: nowrap !important;
     text-transform: uppercase !important;
@@ -1107,7 +1107,7 @@ atelier-header button {
   transform: translateY(-1px) !important;
 }
 .atelier-drawer__promo-h {
-  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-family: var(--font-heading-family, serif) !important;
   font-size: 15px !important;
   color: #FFFFFF !important;
   letter-spacing: 0.01em !important;
@@ -1178,7 +1178,7 @@ atelier-header button {
 }
 .atelier-photo-tile__title {
   color: #FFFFFF !important;
-  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-family: var(--font-body-family, sans-serif) !important;
   font-size: 14.5px !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
