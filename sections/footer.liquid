@@ -1,4 +1,7 @@
-{% render 'section-font-overrides', section: section %}
+{%- assign _shf = section.settings.section_heading_font | default: 'theme_default' -%}{%- assign _sbf = section.settings.section_body_font | default: 'theme_default' -%}
+{%- if _shf != 'theme_default' or _sbf != 'theme_default' -%}
+<style>#shopify-section-{{ section.id }} { {%- if _shf != 'theme_default' -%}--font-heading-family:var(--gt-stack-{{ _shf | replace: 'custom_picker', 'custom_heading' }});--font-heading-weight:{% if _shf == 'dm_serif' %}400{% else %}700{% endif %};{%- endif -%}{%- if _sbf != 'theme_default' -%}--font-body-family:var(--gt-stack-{{ _sbf | replace: 'custom_picker', 'custom_body' }});font-family:var(--font-body-family);{%- endif -%} }{%- if _sbf != 'theme_default' -%}#shopify-section-{{ section.id }} :is(button,input,select,textarea){font-family:var(--font-body-family);}{%- endif -%}</style>
+{%- endif -%}
 {% comment %}theme-check-disable UndefinedObject{% endcomment %}
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
 {{ 'component-newsletter.css' | asset_url | stylesheet_tag }}

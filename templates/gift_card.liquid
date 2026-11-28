@@ -39,8 +39,34 @@
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
 
+      {%- liquid
+        if settings.use_global_font
+          assign head_choice = settings.global_font_choice | default: 'inter'
+          assign body_choice = settings.global_font_choice | default: 'inter'
+        else
+          assign head_choice = settings.heading_font_choice | default: 'dm_serif'
+          assign body_choice = settings.body_font_choice | default: 'inter'
+        endif
+      -%}
+
       :root {
-        {% render 'theme-font-vars' %}
+        --gt-stack-dm_serif: 'DM Serif Display', Georgia, serif;
+        --gt-stack-playfair: 'Playfair Display', Georgia, serif;
+        --gt-stack-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --gt-stack-dm_sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --gt-stack-quicksand: 'Quicksand', sans-serif;
+        --gt-stack-poppins: 'Poppins', sans-serif;
+        --gt-stack-custom_heading: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+        --gt-stack-custom_body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+
+        --font-body-family: var(--gt-stack-{{ body_choice | replace: 'custom_picker', 'custom_body' }});
+        --font-body-style: normal;
+        --font-body-weight: 400;
+        --font-body-weight-bold: 700;
+
+        --font-heading-family: var(--gt-stack-{{ head_choice | replace: 'custom_picker', 'custom_heading' }});
+        --font-heading-style: normal;
+        --font-heading-weight: {% if head_choice == 'dm_serif' %}400{% else %}700{% endif %};
 
         --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
         --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
@@ -96,7 +122,9 @@
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
     {%- endunless -%}
 
-    {% render 'google-fonts' %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
     {{ 'template-giftcard.css' | asset_url | stylesheet_tag }}
   </head>
 
