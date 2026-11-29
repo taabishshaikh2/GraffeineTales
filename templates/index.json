@@ -99,6 +99,7 @@
         "autoplay": true,
         "interval": 5,
         "image_height": "large",
+        "mobile_image_height": "adapt",
         "desktop_heading_size": 56,
         "mobile_heading_size": 32,
         "overlay": 0,
@@ -258,7 +259,9 @@
         "show_quick_view": true,
         "show_ratings": true,
         "show_compare_price": true,
-        "show_discount": true
+        "show_discount": true,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "bestsellers": {
@@ -634,7 +637,9 @@
         "show_captions": false,
         "show_compare_price": true,
         "show_like": false,
-        "show_share": false
+        "show_share": false,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "reviews": {
@@ -734,7 +739,9 @@
         "muted_text": "#6b6966",
         "accent": "#927b53",
         "avatar_background": "#e9dfc2",
-        "avatar_text": "#4d351d"
+        "avatar_text": "#4d351d",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     }
   },
