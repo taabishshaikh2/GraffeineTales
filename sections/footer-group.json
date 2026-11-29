@@ -43,25 +43,34 @@
         },
         "shipping": {
           "type": "benefit",
-          "name": "Pan India Shipping",
+          "name": "Quirky, feel-good design.",
           "settings": {
-            "label": "Pan India Shipping",
-            "icon": "truck"
+            "label": "Quirky, feel-good design.",
+            "icon": "smile"
           }
         },
         "payments": {
           "type": "benefit",
-          "name": "Secure Payments",
+          "name": "Premium quality ",
           "settings": {
-            "label": "Secure Payments",
-            "icon": "shield"
+            "label": "Premium quality",
+            "icon": "sparkles"
           }
         },
         "packaging": {
           "type": "benefit",
+          "name": "Perfect for gifting",
           "settings": {
-            "label": "Thoughtful Packaging",
+            "label": "Perfect for gifting.",
             "icon": "gift"
+          }
+        },
+        "benefit_DHhppN": {
+          "type": "benefit",
+          "name": "Made with love",
+          "settings": {
+            "label": "Made with love",
+            "icon": "heart"
           }
         }
       },
@@ -71,7 +80,8 @@
         "about",
         "shipping",
         "payments",
-        "packaging"
+        "packaging",
+        "benefit_DHhppN"
       ],
       "settings": {
         "brand_name": "Graffeine Tales",
@@ -112,7 +122,9 @@
         "legal_menu": "",
         "show_payment_icons": false,
         "copyright_text": "All rights reserved.",
-        "account_label": "Track Your Order"
+        "account_label": "Track Your Order",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     }
   },
