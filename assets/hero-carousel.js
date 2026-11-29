@@ -4,6 +4,7 @@ if (!customElements.get('hero-banner-slider')) {
       if (this.ready) return;
       this.ready = true;
       this.abort = new AbortController();
+      this.viewport = this.querySelector('.atelier-hero__viewport');
       this.track = this.querySelector('.atelier-hero__track');
       this.slides = [...this.track.children];
       this.dots = [...this.querySelectorAll('[data-slide]')];
@@ -13,8 +14,23 @@ if (!customElements.get('hero-banner-slider')) {
       this.locked = false;
       this.paused = this.dataset.autoplay !== 'true';
       this.motion = matchMedia('(prefers-reduced-motion: reduce)');
+      this.desktopQuery = matchMedia('(min-width: 750px)');
       const on = (target, type, handler, options = {}) => target.addEventListener(type, handler, {...options, signal: this.abort.signal});
-      if (this.slides.length < 2) return;
+      on(this.desktopQuery, 'change', () => this.syncHeight());
+      if (this.viewport) {
+        this.viewportResize = new ResizeObserver(entries => {
+          const w = Math.round(entries[0].contentRect.width);
+          if (w !== this.lastWidth) {
+            this.lastWidth = w;
+            this.syncHeight();
+          }
+        });
+        this.viewportResize.observe(this);
+      }
+      if (this.slides.length < 2) {
+        this.syncHeight();
+        return;
+      }
       const clone = slide => {
         const copy = slide.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
@@ -89,6 +105,20 @@ if (!customElements.get('hero-banner-slider')) {
         if (index === this.active) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
+      this.syncHeight();
+    }
+    syncHeight() {
+      if (!this.viewport) return;
+      const isAdapt = this.desktopQuery?.matches
+        ? this.dataset.adaptHeight === 'true'
+        : this.dataset.mobileAdaptHeight === 'true';
+      if (!isAdapt) {
+        this.viewport.style.removeProperty('height');
+        return;
+      }
+      const activeSlide = this.slides.length < 2 ? this.slides[0] : this.track.children[this.position];
+      const h = activeSlide?.getBoundingClientRect().height || 0;
+      if (h > 0) this.viewport.style.setProperty('height', `${h}px`, 'important');
     }
     go(position, animate = true) {
       if (this.locked) return;
@@ -117,6 +147,8 @@ if (!customElements.get('hero-banner-slider')) {
       clearTimeout(this.transitionTimer);
       this.abort?.abort();
       this.observer?.disconnect();
+      this.viewportResize?.disconnect();
+      if (this.viewport) this.viewport.style.removeProperty('height');
       if (this.slides?.length > 1) {
         this.track.firstElementChild.remove();
         this.track.lastElementChild.remove();
