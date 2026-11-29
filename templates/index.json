@@ -98,8 +98,8 @@
       "settings": {
         "autoplay": true,
         "interval": 5,
-        "image_height": "large",
-        "mobile_image_height": "large",
+        "image_height": "adapt",
+        "mobile_image_height": "adapt",
         "desktop_heading_size": 56,
         "mobile_heading_size": 32,
         "overlay": 0,
