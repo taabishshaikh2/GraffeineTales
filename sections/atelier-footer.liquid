@@ -66,7 +66,7 @@
       <div class="atelier-footer__flourish atelier-footer__flourish--right" aria-hidden="true">{% if section.settings.flourish_right != blank %}{{ section.settings.flourish_right | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200,400', sizes: '200px', alt: '' }}{% else %}<img src="{{ 'footer_bottom_right_feathered.png' | asset_url }}" width="194" height="194" loading="lazy" alt="">{% endif %}</div>
     {% endif %}
     <div class="atelier-footer__bottom-inner">
-      {% capture footer_benefit_markup %}<div class="atelier-footer__benefits" role="list">{% for block in section.blocks %}{% if block.type == 'benefit' and block.settings.label != blank %}<div class="atelier-footer__benefit" role="listitem" {{ block.shopify_attributes }}>{% render 'footer-icon', name: block.settings.icon %}<span>{{ block.settings.label | escape }}</span></div>{% endif %}{% endfor %}</div>{% endcapture %}{% assign footer_benefit_text = footer_benefit_markup | strip_html | strip %}{% if footer_benefit_text != blank %}{{ footer_benefit_markup }}{% endif %}
+      {% capture footer_benefit_markup %}<div class="atelier-footer__benefits" role="list">{% for block in section.blocks %}{% if block.type == 'benefit' and block.settings.label != blank %}<div class="atelier-footer__benefit" role="listitem" {{ block.shopify_attributes }}>{% if block.settings.custom_icon != blank %}{{ block.settings.custom_icon | image_url: width: 96 | image_tag: class: 'atelier-footer__benefit-img', width: 28, height: 28, loading: 'lazy', alt: '' }}{% else %}{% render 'footer-icon', name: block.settings.icon %}{% endif %}<span>{{ block.settings.label | escape }}</span></div>{% endif %}{% endfor %}</div>{% endcapture %}{% assign footer_benefit_text = footer_benefit_markup | strip_html | strip %}{% if footer_benefit_text != blank %}{{ footer_benefit_markup }}{% endif %}
       <div class="atelier-footer__legal">
         <span>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name | escape }}. {{ section.settings.copyright_text | escape }}</span>
         {% if section.settings.legal_menu != blank %}{% for link in section.settings.legal_menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}{% elsif section.settings.show_policies %}{% for policy in shop.policies %}{% if policy.url != blank and policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}{% endif %}
@@ -550,9 +550,46 @@
             {
               "value": "heart",
               "label": "Heart"
+            },
+            {
+              "value": "smile",
+              "label": "Smile / Quirky"
+            },
+            {
+              "value": "sparkles",
+              "label": "Sparkles / Quality"
+            },
+            {
+              "value": "bag",
+              "label": "Shopping bag / Package"
+            },
+            {
+              "value": "clock",
+              "label": "Clock / Fast dispatch"
+            },
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "lock",
+              "label": "Secure lock"
+            },
+            {
+              "value": "return",
+              "label": "Easy return"
+            },
+            {
+              "value": "award",
+              "label": "Award / Guarantee"
             }
           ],
           "default": "gift"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom icon image (optional)"
         }
       ]
     }
