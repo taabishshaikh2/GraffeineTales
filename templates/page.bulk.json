@@ -14,7 +14,9 @@
       "disabled": true,
       "settings": {
         "padding_top": 0,
-        "padding_bottom": 28
+        "padding_bottom": 28,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "bulk_enquiry_form": {
@@ -23,7 +25,7 @@
         "webhook_url": "https://script.google.com/macros/s/AKfycbyTPkGksmKLRnR8fui_c_jSXN6neCBxBkDVXNdpHx3gXQ2b920pVE5X4BVZzcc8NeKc/exec",
         "select_placeholder": "Select an option",
         "show_banner": true,
-        "banner_image": "shopify://shop_images/Cozy_Cat_Desk_Vignette_Sticker.png",
+        "banner_image": "shopify://shop_images/Creative_Desk_Shelf_with_Cat_and_Crafts.png",
         "heading": "BULK ORDERS & CUSTOM ENQUIRIES",
         "subheading": "Let's create something meaningful, together.",
         "intro_line_1": "Whether you're planning a corporate gifting experience, a special celebration, or looking for thoughtfully designed merchandise, we'd love to bring your ideas to life.",
@@ -72,7 +74,9 @@
         "bg_color": "#333333",
         "heading_color": "#e2d8bf",
         "button_color": "#ee9a90",
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     }
   },
