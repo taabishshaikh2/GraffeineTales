@@ -172,6 +172,9 @@
               "threshold": 99,
               "kind": "shipping",
               "details": "",
+              "active": true,
+              "start_date": "",
+              "end_date": "",
               "link": ""
             }
           },
@@ -182,6 +185,9 @@
               "threshold": 1499,
               "kind": "shipping",
               "details": "<p>Spend 1499 and get 5% OFF</p>",
+              "active": false,
+              "start_date": "",
+              "end_date": "",
               "link": ""
             }
           },
@@ -192,6 +198,9 @@
               "threshold": 1899,
               "kind": "shipping",
               "details": "<p>Spend 1899 and get 10% OFF</p>",
+              "active": true,
+              "start_date": "",
+              "end_date": "",
               "link": ""
             }
           },
@@ -203,6 +212,9 @@
               "condition": "on orders above 1499",
               "minimum": 1499,
               "priority": 0,
+              "active": true,
+              "start_date": "",
+              "end_date": "",
               "details": ""
             }
           },
@@ -214,6 +226,9 @@
               "condition": "on orders above 1899",
               "minimum": 1899,
               "priority": 0,
+              "active": true,
+              "start_date": "",
+              "end_date": "",
               "details": ""
             }
           }
@@ -317,13 +332,6 @@
       }
     },
     "content_for_index": [],
-    "blocks": {
-      "3557650678667880288": {
-        "type": "shopify://apps/razorpay-cod-magic-checkout/blocks/magicx-script/c13c688d-5c45-4054-b95f-1edd63faa705",
-        "disabled": false,
-        "settings": {}
-      }
-    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
