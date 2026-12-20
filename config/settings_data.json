@@ -198,7 +198,7 @@
               "threshold": 1899,
               "kind": "shipping",
               "details": "<p>Spend 1899 and get 10% OFF</p>",
-              "active": true,
+              "active": false,
               "start_date": "",
               "end_date": "",
               "link": ""
@@ -212,7 +212,7 @@
               "condition": "on orders above 1499",
               "minimum": 1499,
               "priority": 0,
-              "active": true,
+              "active": false,
               "start_date": "",
               "end_date": "",
               "details": ""
@@ -226,7 +226,7 @@
               "condition": "on orders above 1899",
               "minimum": 1899,
               "priority": 0,
-              "active": true,
+              "active": false,
               "start_date": "",
               "end_date": "",
               "details": ""
