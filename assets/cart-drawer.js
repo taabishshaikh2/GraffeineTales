@@ -471,15 +471,11 @@ class CartConfetti {
         const minimum = Number(card?.dataset.minimum || 0);
         const rawSubtotal = this.getRawSubtotal();
         if (rawSubtotal < minimum) return;
-        this.userDismissedCode = '';
-        this.userDismissedSubtotal = 0;
         this.applyCoupon(button.dataset.cartCoupon);
       }
       else if (button.hasAttribute('data-coupon-remove')) {
-        this.userDismissedCode = this.activeCouponCode || 'dismissed';
-        this.userDismissedSubtotal = this.getRawSubtotal();
-        this.activeCouponCode = '';
-        this.updateDiscountState();
+        this.currentAppliedCoupon = '';
+        this.pendingCode = '';
         this.applyCoupon('');
       }
       else if (button.hasAttribute('data-cart-note-save')) this.mutate(async () => { const result = await this.request('cart/update.js', this.sectionBody({ note: this.querySelector('[data-cart-note]').value })); this.replaceContents(result); });
@@ -529,16 +525,16 @@ class CartConfetti {
       return this.mutate(async () => {
         const result = await this.request('cart/update.js', this.sectionBody({ discount: code }));
         this.replaceContents(result);
-        this.currentAppliedCoupon = code;
-        this.celebrate(2);
-        this.updateCheckoutUrl(code);
         const entry = result.discount_codes?.find(item => item.code.toLowerCase() === code.toLowerCase());
-        const confirmed = this.config.discountApplications?.some(item => item.type === 'discount_code' && item.title.toLowerCase() === code.toLowerCase()) || entry?.applicable === true;
-        this.pendingCode = entry?.applicable === false ? '' : code;
+        const confirmed = !!code && (this.config.discountApplications?.some(item => item.type === 'discount_code' && item.title.toLowerCase() === code.toLowerCase()) || entry?.applicable === true);
+        this.currentAppliedCoupon = confirmed ? code : '';
+        this.pendingCode = (!code || entry?.applicable === false) ? '' : code;
+        if (confirmed) this.celebrate(2);
+        this.updateCheckoutUrl(this.pendingCode);
         const text = !code ? '' : entry?.applicable === false ? this.labels.coupon_invalid : confirmed ? this.labels.coupon_success.replace('[code]', code) : this.labels.coupon_pending;
         const feedback = this.querySelector('[data-coupon-feedback]');
         if (feedback) { feedback.hidden = !code; feedback.querySelector('span').textContent = text; }
-        this.decorateCoupons();
+        this.decorateCoupons(entry?.applicable === false);
       });
     }
     updateCheckoutUrl(code) {
@@ -551,120 +547,41 @@ class CartConfetti {
         checkoutBtn.href = `${root}checkout`;
       }
     }
-    updateDiscountState() {
-      const rawSubtotal = this.getRawSubtotal();
-      let targetCode = '';
-      let discountPercent = 0;
-
-      if (rawSubtotal >= 189900) {
-        targetCode = '10';
-        discountPercent = 10;
-      } else if (rawSubtotal >= 149900) {
-        targetCode = '5';
-        discountPercent = 5;
-      }
-
-      // If user explicitly clicked Remove on this subtotal, respect user choice
-      if (this.userDismissedCode && this.userDismissedSubtotal === rawSubtotal) {
-        targetCode = '';
-        discountPercent = 0;
-      }
-
-      this.activeCouponCode = targetCode;
-      const discountAmount = discountPercent > 0 ? Math.round(rawSubtotal * (discountPercent / 100)) : 0;
-      const finalTotal = Math.max(0, rawSubtotal - discountAmount);
-
-      // 1. Update checkout button href
-      const checkoutBtn = this.querySelector('[data-cart-checkout]');
-      if (checkoutBtn) {
-        const root = this.root || window.Shopify?.routes?.root || '/';
-        if (targetCode) {
-          checkoutBtn.href = `${root}discount/${encodeURIComponent(targetCode)}?redirect=/checkout`;
-        } else {
-          checkoutBtn.href = `${root}checkout`;
+    isOfferActive(el) {
+      const now = Date.now();
+      const parseBound = (raw, isEnd) => {
+        raw = (raw || '').trim();
+        if (!raw) return NaN;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+          const [y, m, d] = raw.split('-').map(Number);
+          return isEnd ? new Date(y, m - 1, d, 23, 59, 59, 999).getTime() : new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
         }
-      }
-
-      // 2. Update feedback banner
-      const feedback = this.querySelector('[data-coupon-feedback]');
-      if (feedback) {
-        if (targetCode) {
-          feedback.hidden = false;
-          const span = feedback.querySelector('span');
-          if (span) span.textContent = `${targetCode} applied (${discountPercent}% OFF)`;
-        } else {
-          feedback.hidden = true;
-        }
-      }
-
-      // 3. Update coupon cards
-      this.querySelectorAll('[data-coupon-card]').forEach(card => {
-        const cardCode = (card.dataset.code || '').trim();
-        const minimum = Number(card.dataset.minimum || 0);
-        const isLocked = rawSubtotal < minimum;
-        const isApplied = (targetCode === cardCode) && !isLocked;
-
-        card.classList.toggle('applied', isApplied);
-        card.classList.toggle('locked', isLocked);
-
-        const button = card.querySelector('[data-cart-coupon]');
-        if (button) {
-          const gap = Math.max(0, minimum - rawSubtotal);
-          if (isApplied) {
-            button.textContent = this.labels.applied_label || 'Applied';
-            button.disabled = true;
-            button.classList.remove('btn-coupon-gap-pill');
-          } else if (isLocked) {
-            button.textContent = (this.labels.locked_label || 'Add [amount]').replace('[amount]', this.money(gap));
-            button.disabled = true;
-            button.classList.add('btn-coupon-gap-pill');
-          } else {
-            button.textContent = this.labels.apply_label || 'Apply';
-            button.disabled = false;
-            button.classList.remove('btn-coupon-gap-pill');
-          }
-        }
+        return Date.parse(raw);
+      };
+      const start = parseBound(el.dataset.startDate, false);
+      const end = parseBound(el.dataset.endDate, true);
+      if (Number.isFinite(start) && now < start) return false;
+      if (Number.isFinite(end) && now > end) return false;
+      return true;
+    }
+    filterActiveOffers() {
+      this.querySelectorAll('[data-reward-node],[data-offer-threshold],[data-coupon-card]').forEach(el => {
+        el.hidden = !this.isOfferActive(el);
       });
-
-      // 4. Update Summary Rows and Totals
-      const summary = this.querySelector('[data-cart-summary]');
-      if (summary) {
-        let discountRow = summary.querySelector('.summary-row.milestone-discount-row');
-        if (discountAmount > 0) {
-          if (!discountRow) {
-            discountRow = document.createElement('div');
-            discountRow.className = 'summary-row savings milestone-discount-row';
-            const grandTotalRow = summary.querySelector('.grand-total-row');
-            if (grandTotalRow) summary.insertBefore(discountRow, grandTotalRow);
-            else summary.append(discountRow);
-          }
-          discountRow.innerHTML = `<span>Discount (${discountPercent}% OFF)</span><span>−${this.money(discountAmount)}</span>`;
-          discountRow.hidden = false;
-        } else if (discountRow) {
-          discountRow.hidden = true;
-        }
-
-        const grandTotalSpan = summary.querySelector('.grand-total-row span:last-child');
-        if (grandTotalSpan) {
-          grandTotalSpan.textContent = this.money(finalTotal);
-        }
-      }
-
-      // 5. Update bottom sticky checkout bar total
-      const bottomTotal = this.querySelector('.bottom-grand-total');
-      if (bottomTotal) {
-        bottomTotal.textContent = this.money(finalTotal);
-      }
-
-      // 6. Sync with Shopify Cart API in background quietly
-      if (this.lastSyncedDiscountCode !== targetCode) {
-        this.lastSyncedDiscountCode = targetCode;
-        fetch((this.root || '/') + 'cart/update.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ discount: targetCode || '' })
-        }).catch(() => {});
-      }
+      const milestoneCard = this.querySelector('.reference-milestone-card');
+      const hasMilestones = this.querySelectorAll('[data-reward-node]:not([hidden])').length > 0;
+      if (milestoneCard) milestoneCard.hidden = !hasMilestones;
+      const carousel = this.querySelector('[data-coupon-carousel]');
+      if (carousel) carousel.hidden = carousel.querySelectorAll('[data-coupon-card]:not([hidden])').length === 0;
+      const offersSheet = this.querySelector('[data-cart-sheet="offers"]');
+      let hasModalOffers = false;
+      offersSheet?.querySelectorAll('.offers-section-block').forEach(block => {
+        const visible = block.querySelectorAll('[data-offer-threshold]:not([hidden]),[data-coupon-card]:not([hidden])').length > 0;
+        block.hidden = !visible;
+        if (visible) hasModalOffers = true;
+      });
+      const viewAllBtn = this.querySelector('.view-offers-toggle');
+      if (viewAllBtn) viewAllBtn.hidden = !hasModalOffers;
     }
     openSheet(name, trigger) {
       const sheet = this.querySelector('[data-cart-sheet="' + name + '"]');
@@ -705,10 +622,10 @@ class CartConfetti {
     decorate() {
       this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!this.classList.contains('active')) this.setAttribute('inert', '');
+      this.filterActiveOffers();
       this.decorateMilestones();
       this.decorateCoupons();
       this.updateCheckoutUrl(this.currentAppliedCoupon || (this.config.discountApplications?.find(d => d.type === 'discount_code')?.title) || '');
-      this.updateDiscountState();
       const addon = this.querySelector('[data-addon-copy]');
       if (addon) addon.textContent = (this.labels.addon_copy || '').replace('[product]', addon.dataset.productTitle).replace('[price]', this.money(Number(addon.dataset.addonPrice)));
       clearInterval(this.timer); this.updateDeadline();
@@ -725,7 +642,7 @@ class CartConfetti {
     }
     decorateMilestones() {
       const total = this.getRawSubtotal();
-      const nodes = [...this.querySelectorAll('[data-reward-node]')].sort((a, b) => Number(a.dataset.threshold) - Number(b.dataset.threshold));
+      const nodes = [...this.querySelectorAll('[data-reward-node]:not([hidden])')].sort((a, b) => Number(a.dataset.threshold) - Number(b.dataset.threshold));
       const container = this.querySelector('[data-reward-nodes]');
       nodes.forEach(node => container?.append(node));
       const count = nodes.length;
@@ -806,7 +723,7 @@ class CartConfetti {
         }
       }
 
-      this.querySelectorAll('[data-offer-threshold]').forEach(card => {
+      this.querySelectorAll('[data-offer-threshold]:not([hidden])').forEach(card => {
         const diff = Number(card.dataset.offerThreshold) - total;
         card.classList.toggle('unlocked', diff <= 0);
         const badge = card.querySelector('[data-milestone-badge]');
@@ -853,13 +770,13 @@ class CartConfetti {
         sessionStorage.removeItem('graffeine_cart_celebrated_tier');
       }
     }
-    decorateCoupons() {
+    decorateCoupons(preserveFeedback = false) {
       const rawSubtotal = this.getRawSubtotal();
       const actual = [...new Set((this.config.discountApplications || []).filter(item => item.type === 'discount_code').map(item => item.title))];
       const activeCode = (this.currentAppliedCoupon || actual[0] || '').toLowerCase();
 
       const feedback = this.querySelector('[data-coupon-feedback]');
-      if (feedback) {
+      if (feedback && !preserveFeedback) {
         if (activeCode) {
           feedback.hidden = false;
           feedback.querySelector('span').textContent = (this.labels.coupon_success || '[code] applied').replace('[code]', activeCode);
@@ -871,7 +788,7 @@ class CartConfetti {
       const carousel = this.querySelector('[data-coupon-carousel]');
       if (carousel) this.enableDragScroll(carousel);
 
-      this.querySelectorAll('[data-coupon-card]').forEach(card => {
+      this.querySelectorAll('[data-coupon-card]:not([hidden])').forEach(card => {
         const cardCode = (card.dataset.code || '').toLowerCase();
         const minimum = Number(card.dataset.minimum || 0);
         const isLocked = rawSubtotal < minimum;

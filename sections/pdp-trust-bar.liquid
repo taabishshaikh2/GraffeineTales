@@ -1,7 +1,3 @@
-{%- assign _shf = section.settings.section_heading_font | default: 'theme_default' -%}{%- assign _sbf = section.settings.section_body_font | default: 'theme_default' -%}
-{%- if _shf != 'theme_default' or _sbf != 'theme_default' -%}
-<style>#shopify-section-{{ section.id }} { {%- if _shf != 'theme_default' -%}--font-heading-family:var(--gt-stack-{{ _shf | replace: 'custom_picker', 'custom_heading' }});--font-heading-weight:{% if _shf == 'dm_serif' %}400{% else %}700{% endif %};{%- endif -%}{%- if _sbf != 'theme_default' -%}--font-body-family:var(--gt-stack-{{ _sbf | replace: 'custom_picker', 'custom_body' }});font-family:var(--font-body-family);{%- endif -%} }{%- if _sbf != 'theme_default' -%}#shopify-section-{{ section.id }} :is(button,input,select,textarea){font-family:var(--font-body-family);}{%- endif -%}</style>
-{%- endif -%}
 {{ 'atelier-pdp-icons.css' | asset_url | stylesheet_tag }}
 
 <div
@@ -54,10 +50,7 @@
   "tag": "section",
   "class": "section-pdp-trust-bar",
   "disabled_on": {
-    "groups": [
-      "header",
-      "footer"
-    ]
+    "groups": ["header", "footer"]
   },
   "settings": [
     {
@@ -171,92 +164,6 @@
       "step": 2,
       "default": 14,
       "unit": "px"
-    },
-    {
-      "type": "header",
-      "content": "Typography"
-    },
-    {
-      "type": "select",
-      "id": "section_heading_font",
-      "label": "Display / Headlines font",
-      "info": "Overrides the theme Display / Headlines font for this section only.",
-      "options": [
-        {
-          "value": "theme_default",
-          "label": "Use theme default"
-        },
-        {
-          "value": "dm_serif",
-          "label": "DM Serif Display"
-        },
-        {
-          "value": "playfair",
-          "label": "Playfair Display"
-        },
-        {
-          "value": "inter",
-          "label": "Inter"
-        },
-        {
-          "value": "dm_sans",
-          "label": "DM Sans"
-        },
-        {
-          "value": "quicksand",
-          "label": "Quicksand"
-        },
-        {
-          "value": "poppins",
-          "label": "Poppins"
-        },
-        {
-          "value": "custom_picker",
-          "label": "Theme Heading Picker"
-        }
-      ],
-      "default": "theme_default"
-    },
-    {
-      "type": "select",
-      "id": "section_body_font",
-      "label": "Body / Interface font",
-      "info": "Overrides the theme Body / Interface font for this section only.",
-      "options": [
-        {
-          "value": "theme_default",
-          "label": "Use theme default"
-        },
-        {
-          "value": "inter",
-          "label": "Inter"
-        },
-        {
-          "value": "dm_sans",
-          "label": "DM Sans"
-        },
-        {
-          "value": "poppins",
-          "label": "Poppins"
-        },
-        {
-          "value": "quicksand",
-          "label": "Quicksand"
-        },
-        {
-          "value": "dm_serif",
-          "label": "DM Serif Display"
-        },
-        {
-          "value": "playfair",
-          "label": "Playfair Display"
-        },
-        {
-          "value": "custom_picker",
-          "label": "Theme Body Picker"
-        }
-      ],
-      "default": "theme_default"
     }
   ],
   "blocks": [
@@ -269,58 +176,19 @@
           "id": "icon",
           "label": "Icon",
           "options": [
-            {
-              "value": "bag",
-              "label": "Shopping bag / Package"
-            },
-            {
-              "value": "shield",
-              "label": "Security shield"
-            },
-            {
-              "value": "truck",
-              "label": "Delivery truck"
-            },
-            {
-              "value": "heart",
-              "label": "Heart"
-            },
-            {
-              "value": "sparkles",
-              "label": "Sparkles / Quality"
-            },
-            {
-              "value": "gift",
-              "label": "Gift box"
-            },
-            {
-              "value": "leaf",
-              "label": "Leaf / Eco"
-            },
-            {
-              "value": "clock",
-              "label": "Clock / Fast dispatch"
-            },
-            {
-              "value": "check",
-              "label": "Checkmark"
-            },
-            {
-              "value": "lock",
-              "label": "Secure lock"
-            },
-            {
-              "value": "return",
-              "label": "Easy return"
-            },
-            {
-              "value": "award",
-              "label": "Award / Guarantee"
-            },
-            {
-              "value": "smile",
-              "label": "Smile / Friendly"
-            }
+            { "value": "bag", "label": "Shopping bag / Package" },
+            { "value": "shield", "label": "Security shield" },
+            { "value": "truck", "label": "Delivery truck" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "sparkles", "label": "Sparkles / Quality" },
+            { "value": "gift", "label": "Gift box" },
+            { "value": "leaf", "label": "Leaf / Eco" },
+            { "value": "clock", "label": "Clock / Fast dispatch" },
+            { "value": "check", "label": "Checkmark" },
+            { "value": "lock", "label": "Secure lock" },
+            { "value": "return", "label": "Easy return" },
+            { "value": "award", "label": "Award / Guarantee" },
+            { "value": "smile", "label": "Smile / Friendly" }
           ],
           "default": "bag"
         },
@@ -359,7 +227,7 @@
           "type": "icon_text",
           "settings": {
             "icon": "bag",
-            "text": "7-10 days confirmation<br>Dispatches in 2-3 days",
+            "text": "7-10 days from order confirmation / Dispatches in 2-3 business days",
             "icon_bg": "#FDF0ED",
             "icon_color": "#9E3B2B"
           }
@@ -368,7 +236,7 @@
           "type": "icon_text",
           "settings": {
             "icon": "shield",
-            "text": "Secure<br>Packaging",
+            "text": "Secure Packaging",
             "icon_bg": "#FDF0ED",
             "icon_color": "#9E3B2B"
           }
@@ -377,7 +245,7 @@
           "type": "icon_text",
           "settings": {
             "icon": "truck",
-            "text": "Flat shipping<br>₹99 per order",
+            "text": "Flat shipping ₹99 per order",
             "icon_bg": "#FDF0ED",
             "icon_color": "#9E3B2B"
           }

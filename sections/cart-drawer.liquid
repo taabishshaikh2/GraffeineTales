@@ -8,14 +8,50 @@
  assign coupon_count = 0
  assign shipping_threshold = 0
  assign mrp_total = 0
+ assign now_ts = 'now' | date: '%s' | plus: 0
+ assign today_str = 'now' | date: '%Y-%m-%d'
+ assign active_block_ids = '|'
  for entry in section.blocks
-  if entry.type == 'milestone' and entry.settings.title != blank and entry.settings.threshold > 0
-   assign reward_count = reward_count | plus: 1
-   if entry.settings.kind == 'shipping'
-    assign shipping_threshold = entry.settings.threshold | times:100
+  assign entry_active = true
+  if entry.settings.active == false
+   assign entry_active = false
+  endif
+  if entry_active and entry.settings.start_date != blank
+   assign start_str = entry.settings.start_date | strip
+   if start_str.size == 10
+    if today_str < start_str
+     assign entry_active = false
+    endif
+   else
+    assign start_ts = start_str | date: '%s' | plus: 0
+    if start_ts > 0 and now_ts < start_ts
+     assign entry_active = false
+    endif
    endif
-  elsif entry.type == 'coupon' and entry.settings.code != blank and entry.settings.title != blank
-   assign coupon_count = coupon_count | plus:1
+  endif
+  if entry_active and entry.settings.end_date != blank
+   assign end_str = entry.settings.end_date | strip
+   if end_str.size == 10
+    if today_str > end_str
+     assign entry_active = false
+    endif
+   else
+    assign end_ts = end_str | date: '%s' | plus: 0
+    if end_ts > 0 and now_ts > end_ts
+     assign entry_active = false
+    endif
+   endif
+  endif
+  if entry_active
+   assign active_block_ids = active_block_ids | append: entry.id | append: '|'
+   if entry.type == 'milestone' and entry.settings.title != blank and entry.settings.threshold > 0
+    assign reward_count = reward_count | plus: 1
+    if entry.settings.kind == 'shipping'
+     assign shipping_threshold = entry.settings.threshold | times:100
+    endif
+   elsif entry.type == 'coupon' and entry.settings.code != blank and entry.settings.title != blank
+    assign coupon_count = coupon_count | plus:1
+   endif
   endif
  endfor
  for item in cart.items
@@ -45,7 +81,7 @@
      {% if section.settings.show_milestones and reward_count > 0 %}
       <section class="reference-milestone-card" aria-label="{{ section.settings.rewards_label | escape }}">
        <div class="milestone-track-section"><div class="milestone-track-line" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="{{ section.settings.rewards_label | escape }}" data-reward-progress><div class="milestone-track-progress" data-reward-fill></div></div><div class="milestone-nodes-row" data-reward-nodes>
-        {% for block in section.blocks %}{% if block.type == 'milestone' and block.settings.title != blank and block.settings.threshold > 0 %}<div class="m-node-col" data-reward-node data-threshold="{{ block.settings.threshold | times:100 }}" data-reward-title="{{ block.settings.title | escape }}" data-reward-kind="{{ block.settings.kind }}" {{ block.shopify_attributes }}><div class="m-threshold">{{ section.settings.currency_symbol | escape }}{{ block.settings.threshold }}</div><div class="m-dot-circle"><span data-reward-locked>{% render 'cart-icon',name:'lock' %}</span><span data-reward-unlocked hidden>{% render 'cart-icon',name:'check' %}</span></div><div class="m-title">{{ block.settings.title | escape }}</div></div>{% endif %}{% endfor %}
+        {% for block in section.blocks %}{% assign block_token = '|' | append: block.id | append: '|' %}{% if active_block_ids contains block_token and block.type == 'milestone' and block.settings.title != blank and block.settings.threshold > 0 %}<div class="m-node-col" data-reward-node data-threshold="{{ block.settings.threshold | times:100 }}" data-reward-title="{{ block.settings.title | escape }}" data-reward-kind="{{ block.settings.kind }}" data-start-date="{{ block.settings.start_date | escape }}" data-end-date="{{ block.settings.end_date | escape }}" {{ block.shopify_attributes }}><div class="m-threshold">{{ section.settings.currency_symbol | escape }}{{ block.settings.threshold }}</div><div class="m-dot-circle"><span data-reward-locked>{% render 'cart-icon',name:'lock' %}</span><span data-reward-unlocked hidden>{% render 'cart-icon',name:'check' %}</span></div><div class="m-title">{{ block.settings.title | escape }}</div></div>{% endif %}{% endfor %}
        </div><div class="milestone-caret-down" data-reward-caret></div></div>
        <div class="milestone-active-banner"><div class="banner-gift-icon">{% render 'cart-icon',name:'gift' %}</div><div class="banner-text-col"><div class="banner-headline" data-reward-headline></div><div class="banner-timer" data-reward-timer hidden></div>{% if section.settings.milestone_note != blank %}<div class="atelier-cart__reward-note">{{ section.settings.milestone_note | escape }}</div>{% endif %}</div></div>
       </section>
@@ -107,7 +143,7 @@
      </section>
      {% if section.settings.show_coupons %}
       <section class="coupon-section" aria-label="{{ section.settings.coupons_label | escape }}"><form class="coupon-input-row" data-cart-coupon-form><input type="text" class="coupon-input" name="discount" placeholder="{{ section.settings.coupon_placeholder | escape }}" autocomplete="off" autocapitalize="characters" aria-label="{{ section.settings.coupon_placeholder | escape }}"><button type="submit" class="btn-apply-coupon">{{ section.settings.apply_label | escape }}</button></form><div class="coupon-applied-feedback" data-coupon-feedback hidden><span></span><button type="button" data-coupon-remove>{{ section.settings.remove_label | escape }}</button></div>
-       {% if coupon_count > 0 %}<div class="coupon-cards-scroll" data-coupon-carousel>{% for block in section.blocks %}{% if block.type == 'coupon' and block.settings.code != blank and block.settings.title != blank %}<div class="coupon-card" data-coupon-card data-code="{{ block.settings.code | escape }}" data-minimum="{{ block.settings.minimum | times:100 }}" data-priority="{{ block.settings.priority }}" {{ block.shopify_attributes }}><div class="coupon-card-left"><span class="coupon-percent-icon">%</span><div class="coupon-details"><div class="coupon-heading">{{ block.settings.title | escape }} • <span class="coupon-dashed-pill">{{ block.settings.code | escape }}</span></div>{% if block.settings.condition != blank %}<div class="coupon-condition">{{ block.settings.condition | escape }}</div>{% endif %}</div></div><button type="button" class="btn-coupon-card-apply" data-cart-coupon="{{ block.settings.code | escape }}">{{ section.settings.apply_label | escape }}</button></div>{% endif %}{% endfor %}</div>{% endif %}
+       {% if coupon_count > 0 %}<div class="coupon-cards-scroll" data-coupon-carousel>{% for block in section.blocks %}{% assign block_token = '|' | append: block.id | append: '|' %}{% if active_block_ids contains block_token and block.type == 'coupon' and block.settings.code != blank and block.settings.title != blank %}<div class="coupon-card" data-coupon-card data-code="{{ block.settings.code | escape }}" data-minimum="{{ block.settings.minimum | times:100 }}" data-priority="{{ block.settings.priority }}" data-start-date="{{ block.settings.start_date | escape }}" data-end-date="{{ block.settings.end_date | escape }}" {{ block.shopify_attributes }}><div class="coupon-card-left"><span class="coupon-percent-icon">%</span><div class="coupon-details"><div class="coupon-heading">{{ block.settings.title | escape }} • <span class="coupon-dashed-pill">{{ block.settings.code | escape }}</span></div>{% if block.settings.condition != blank %}<div class="coupon-condition">{{ block.settings.condition | escape }}</div>{% endif %}</div></div><button type="button" class="btn-coupon-card-apply" data-cart-coupon="{{ block.settings.code | escape }}">{{ section.settings.apply_label | escape }}</button></div>{% endif %}{% endfor %}</div>{% endif %}
        {% if coupon_count > 0 or reward_count > 0 %}<button type="button" class="view-offers-toggle" data-cart-sheet-open="offers"><span>{{ section.settings.all_offers_label | escape }}</span>{% render 'cart-icon',name:'next' %}</button>{% endif %}
       </section>
      {% endif %}
@@ -136,8 +172,8 @@
    {% if cart.item_count > 0 %}<footer class="sticky-checkout-bar"><button type="button" class="bottom-price-view" data-cart-summary-scroll aria-label="{{ section.settings.summary_title | escape }}"><span class="bottom-grand-total">{{ section.settings.currency_symbol | escape }}{{ cart.total_price | money_without_currency | remove:'.00' }}</span>{% render 'cart-icon',name:'up' %}</button><a class="btn-checkout-primary" href="{{ routes.root_url }}checkout" data-cart-checkout><span>{{ section.settings.checkout_label | escape }}</span></a></footer>{% endif %}
   </div>
   <div class="offers-modal-backdrop" data-cart-sheet="offers" aria-hidden="true"><section class="offers-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="CartOffersTitle" tabindex="-1"><div class="offers-sheet-handle"></div><header class="offers-modal-header"><div><h3 class="offers-sheet-title" id="CartOffersTitle">{{ section.settings.offers_title | escape }}</h3><p class="offers-sheet-subtitle">{{ section.settings.offers_subtitle | escape }}</p></div><button type="button" class="btn-close-offers" data-cart-sheet-close aria-label="{{ section.settings.close_label | escape }}">{% render 'cart-icon',name:'close' %}</button></header><div class="offers-modal-body">
-   {% if reward_count > 0 %}<div class="offers-section-block"><div class="offers-section-heading"><span class="offers-tag-pill milestones">{% render 'cart-icon',name:'gift' %} {{ section.settings.rewards_label | escape }}</span></div><div class="offers-cards-list">{% for block in section.blocks %}{% if block.type == 'milestone' and block.settings.title != blank and block.settings.threshold > 0 %}<article class="mo-card" data-offer-threshold="{{ block.settings.threshold | times:100 }}"><div class="mo-card-left"><span class="mo-icon-bubble">{% render 'cart-icon',name:'gift' %}</span><div class="mo-details"><h4 class="mo-title">{{ block.settings.title | escape }}</h4><div class="mo-desc">{% if block.settings.details != blank %}{{ block.settings.details }}{% else %}{{ section.settings.currency_symbol | escape }}{{ block.settings.threshold }}{% endif %}</div>{% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ section.settings.view_label | escape }}</a>{% endif %}</div></div><span class="mo-badge" data-milestone-badge></span></article>{% endif %}{% endfor %}</div></div>{% endif %}
-   {% if coupon_count > 0 %}<div class="offers-section-block"><div class="offers-section-heading"><span class="offers-tag-pill coupons">{% render 'cart-icon',name:'tag' %} {{ section.settings.coupons_label | escape }}</span></div><div class="offers-cards-list">{% for block in section.blocks %}{% if block.type == 'coupon' and block.settings.code != blank and block.settings.title != blank %}<article class="mo-card" data-coupon-card data-code="{{ block.settings.code | escape }}" data-minimum="{{ block.settings.minimum | times:100 }}" data-priority="{{ block.settings.priority }}"><div class="mo-card-left"><span class="mo-icon-bubble coupon-bubble">%</span><div class="mo-details"><h4 class="mo-title">{{ block.settings.title | escape }} <span class="coupon-dashed-pill">{{ block.settings.code | escape }}</span></h4><div class="mo-desc">{{ block.settings.condition | escape }}{{ block.settings.details }}</div></div></div><button type="button" class="btn-mo-apply" data-cart-coupon="{{ block.settings.code | escape }}">{{ section.settings.apply_label | escape }}</button></article>{% endif %}{% endfor %}</div></div>{% endif %}
+   {% if reward_count > 0 %}<div class="offers-section-block"><div class="offers-section-heading"><span class="offers-tag-pill milestones">{% render 'cart-icon',name:'gift' %} {{ section.settings.rewards_label | escape }}</span></div><div class="offers-cards-list">{% for block in section.blocks %}{% assign block_token = '|' | append: block.id | append: '|' %}{% if active_block_ids contains block_token and block.type == 'milestone' and block.settings.title != blank and block.settings.threshold > 0 %}<article class="mo-card" data-offer-threshold="{{ block.settings.threshold | times:100 }}" data-start-date="{{ block.settings.start_date | escape }}" data-end-date="{{ block.settings.end_date | escape }}"><div class="mo-card-left"><span class="mo-icon-bubble">{% render 'cart-icon',name:'gift' %}</span><div class="mo-details"><h4 class="mo-title">{{ block.settings.title | escape }}</h4><div class="mo-desc">{% if block.settings.details != blank %}{{ block.settings.details }}{% else %}{{ section.settings.currency_symbol | escape }}{{ block.settings.threshold }}{% endif %}</div>{% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ section.settings.view_label | escape }}</a>{% endif %}</div></div><span class="mo-badge" data-milestone-badge></span></article>{% endif %}{% endfor %}</div></div>{% endif %}
+   {% if coupon_count > 0 %}<div class="offers-section-block"><div class="offers-section-heading"><span class="offers-tag-pill coupons">{% render 'cart-icon',name:'tag' %} {{ section.settings.coupons_label | escape }}</span></div><div class="offers-cards-list">{% for block in section.blocks %}{% assign block_token = '|' | append: block.id | append: '|' %}{% if active_block_ids contains block_token and block.type == 'coupon' and block.settings.code != blank and block.settings.title != blank %}<article class="mo-card" data-coupon-card data-code="{{ block.settings.code | escape }}" data-minimum="{{ block.settings.minimum | times:100 }}" data-priority="{{ block.settings.priority }}" data-start-date="{{ block.settings.start_date | escape }}" data-end-date="{{ block.settings.end_date | escape }}"><div class="mo-card-left"><span class="mo-icon-bubble coupon-bubble">%</span><div class="mo-details"><h4 class="mo-title">{{ block.settings.title | escape }} <span class="coupon-dashed-pill">{{ block.settings.code | escape }}</span></h4><div class="mo-desc">{{ block.settings.condition | escape }}{{ block.settings.details }}</div></div></div><button type="button" class="btn-mo-apply" data-cart-coupon="{{ block.settings.code | escape }}">{{ section.settings.apply_label | escape }}</button></article>{% endif %}{% endfor %}</div></div>{% endif %}
   </div></section></div>
   <div class="offers-modal-backdrop" data-cart-sheet="prepaid" aria-hidden="true"><section class="offers-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="CartPrepaidTitle" tabindex="-1"><div class="offers-sheet-handle"></div><header class="offers-modal-header"><h3 class="offers-sheet-title" id="CartPrepaidTitle">{{ section.settings.prepaid_heading | escape }}</h3><button type="button" class="btn-close-offers" data-cart-sheet-close aria-label="{{ section.settings.close_label | escape }}">{% render 'cart-icon',name:'close' %}</button></header><div class="offers-modal-body">{{ section.settings.prepaid_details }}</div></section></div>
   <div class="offers-modal-backdrop" data-cart-sheet="variant" aria-hidden="true"><section class="offers-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="CartVariantTitle" tabindex="-1"><div class="offers-sheet-handle"></div><header class="offers-modal-header"><h3 class="offers-sheet-title" id="CartVariantTitle">{{ section.settings.variant_title | escape }}</h3><button type="button" class="btn-close-offers" data-cart-sheet-close aria-label="{{ section.settings.close_label | escape }}">{% render 'cart-icon',name:'close' %}</button></header><form class="offers-modal-body atelier-cart__variant-form" data-cart-variant-form><img data-cart-option-image width="220" height="220" alt=""><h4 data-cart-option-title></h4><label>{{ section.settings.variant_label | escape }}<select name="id" data-cart-option-select required></select></label><strong data-cart-option-price></strong><button type="submit" class="btn-rec-add" data-cart-option-add>{{ section.settings.add_label | escape }}</button><p data-cart-option-error role="alert" hidden></p></form></section></div>
@@ -821,6 +857,24 @@
           "label": "Reward details"
         },
         {
+          "type": "checkbox",
+          "id": "active",
+          "label": "Offer active",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "start_date",
+          "label": "Start date (optional)",
+          "info": "YYYY-MM-DD or ISO date/time. Hidden before this date."
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "End date (optional)",
+          "info": "YYYY-MM-DD or ISO date/time. Hidden after this date."
+        },
+        {
           "type": "url",
           "id": "link",
           "label": "Optional reward details link"
@@ -858,6 +912,24 @@
           "id": "priority",
           "label": "Discount value / sort priority",
           "default": 0
+        },
+        {
+          "type": "checkbox",
+          "id": "active",
+          "label": "Offer active",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "start_date",
+          "label": "Start date (optional)",
+          "info": "YYYY-MM-DD or ISO date/time. Hidden before this date."
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "End date (optional)",
+          "info": "YYYY-MM-DD or ISO date/time. Hidden after this date."
         },
         {
           "type": "richtext",
