@@ -118,6 +118,7 @@
           "type": "category",
           "settings": {
             "title": "Stationaries",
+            "image": "shopify://shop_images/Category_Strip-01.png",
             "collection": "stationary",
             "link": "",
             "reference_image": "cat_stationaries.jpg",
@@ -128,6 +129,7 @@
           "type": "category",
           "settings": {
             "title": "Everyday Journals",
+            "image": "shopify://shop_images/Category_Strip-02.png",
             "collection": "journals",
             "link": "",
             "reference_image": "cat_journals.jpg",
@@ -138,6 +140,7 @@
           "type": "category",
           "settings": {
             "title": "Décor Keepsakes",
+            "image": "shopify://shop_images/Category_Strip-03.png",
             "collection": "home-decor",
             "link": "",
             "reference_image": "cat_decor.jpg",
@@ -148,7 +151,7 @@
           "type": "category",
           "settings": {
             "title": "Desk Hydration",
-            "image": "shopify://shop_images/bottles.png",
+            "image": "shopify://shop_images/Category_Strip-04.png",
             "collection": "",
             "link": "",
             "reference_image": "chugli_chai.jpg",
@@ -159,7 +162,7 @@
           "type": "category",
           "settings": {
             "title": "Personalised Gifting",
-            "image": "shopify://shop_images/photo_thread_art_portrait.png",
+            "image": "shopify://shop_images/Category_Strip-05.png",
             "collection": "personalised-gifting",
             "link": "",
             "reference_image": "cat_bulk.jpg",
@@ -170,6 +173,7 @@
           "type": "category",
           "settings": {
             "title": "Bulk Orders",
+            "image": "shopify://shop_images/Category_Strip-06.png",
             "collection": "",
             "link": "https://graffeinetales.com/pages/bulk-orders-custom-enquiries",
             "reference_image": "cat_events.jpg",
@@ -187,7 +191,7 @@
       ],
       "custom_css": [],
       "settings": {
-        "card_shape": "circular",
+        "card_shape": "card",
         "heading": "Shop By Category",
         "width": 1240,
         "heading_size": 42,
