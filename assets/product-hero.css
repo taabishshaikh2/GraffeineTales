@@ -351,8 +351,9 @@ body.template-product #MainContent,
 
 /* WhatsApp Upsell & Personalised Buttons */
 .atelier-pdp__upsell-wa {
-  margin-top: 12px;
+  margin-top: 20px !important;
   width: 100%;
+  clear: both;
 }
 .atelier-pdp__wa-btn {
   display: flex !important;
@@ -433,9 +434,13 @@ body.template-product #MainContent,
   border: 1px solid rgba(77, 53, 29, 0.14) !important;
   background: #f8f5ed !important;
 }
+.atelier-pdp__express {
+  margin-top: 14px !important;
+  margin-bottom: 18px !important;
+}
 .atelier-pdp__express .shopify-payment-button__button--unbranded {
   min-height: 50px !important;
-  border-radius: var(--pdp-button-radius, 12px) !important;
+  border-radius: var(--pdp-button-radius, 28px) !important;
   background: #e2d8bf !important;
   color: #333333 !important;
   border: 1px solid #333333 !important;
@@ -443,6 +448,21 @@ body.template-product #MainContent,
 }
 .atelier-pdp__express .shopify-payment-button__button--unbranded:hover:not([disabled]) {
   background: #d7caa9 !important;
+}
+/* Align Razorpay Magic Checkout Buy Now pill shape and spacing above WhatsApp CTA */
+.atelier-pdp form[data-atelier-product-form] [id*="magic-checkout"],
+.atelier-pdp form[data-atelier-product-form] [class*="magic-checkout"],
+.atelier-pdp form[data-atelier-product-form] [class*="razorpay"] {
+  max-width: 100%;
+}
+.atelier-pdp form[data-atelier-product-form] button[id*="razorpay"],
+.atelier-pdp form[data-atelier-product-form] button[class*="razorpay"],
+.atelier-pdp form[data-atelier-product-form] button[class*="magic"],
+.atelier-pdp .shopify-payment-button button {
+  border-radius: var(--pdp-button-radius, 28px) !important;
+}
+.atelier-pdp form[data-atelier-product-form] {
+  margin-bottom: 18px;
 }
 @media (max-width: 749px) {
   .atelier-pdp__option-values {
