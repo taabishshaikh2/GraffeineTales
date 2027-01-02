@@ -73,7 +73,7 @@
         "error_message": "Something went wrong while submitting your enquiry. Please try again or email us at support@graffeinetales.com.",
         "bg_color": "#333333",
         "heading_color": "#e2d8bf",
-        "button_color": "#ee9a90",
+        "button_color": "#E2D8BF",
         "padding_bottom": 72,
         "section_heading_font": "theme_default",
         "section_body_font": "theme_default"
