@@ -577,21 +577,6 @@
             "captions_label": "English"
           }
         },
-        "story_4": {
-          "type": "story",
-          "settings": {
-            "title": "Unboxing 2026 Artist Calendar",
-            "caption": "12 months of hand-drawn studio art on 350 GSM archival textured matte paper with a bespoke wooden display easel.",
-            "source": "shopify",
-            "mp4_url": "",
-            "instagram_url": "",
-            "poster_url": "https://cdn.shopify.com/s/files/1/0834/8142/8191/files/artist_calendar.jpg?v=1792923636",
-            "product": "progress-not-perfection-2026-desk-calender",
-            "captions_url": "",
-            "captions_language": "en",
-            "captions_label": "English"
-          }
-        },
         "story_5": {
           "type": "story",
           "settings": {
@@ -612,7 +597,6 @@
         "story_1",
         "story_2",
         "story_3",
-        "story_4",
         "story_5"
       ],
       "settings": {
