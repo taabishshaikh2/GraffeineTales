@@ -237,13 +237,17 @@ if (!customElements.get('atelier-header')) {
         if (e.key === 'graffeine-wishlist') this.updateWishlistCount();
       });
       document.addEventListener('atelier:wishlist:update', () => this.updateWishlistCount());
+      document.addEventListener('atelier:navigation:open', (e) => {
+        if (e.detail?.panel === 'categories') this.openMobileDrawer();
+      });
 
       this.querySelectorAll('[data-open-wishlist]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           const dialog = document.querySelector('[data-wishlist-dialog]');
           if (dialog) {
             e.preventDefault();
-            dialog.showModal();
+            if (typeof dialog.showModal === 'function') dialog.showModal();
+            else dialog.setAttribute('open', '');
           }
         });
       });
@@ -515,7 +519,7 @@ if (!customElements.get('atelier-header')) {
     updateWishlistCount() {
       try {
         const items = JSON.parse(localStorage.getItem('graffeine-wishlist') || '[]');
-        const count = Array.isArray(items) ? items.length : 0;
+        const count = Array.isArray(items) ? new Set(items.filter((h) => typeof h === 'string' && /^[a-z0-9-]+$/.test(h))).size : 0;
         this.querySelectorAll('[data-wishlist-count]').forEach((badge) => {
           badge.textContent = count;
           badge.hidden = count === 0;

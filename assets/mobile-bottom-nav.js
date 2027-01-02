@@ -55,10 +55,9 @@ if(!customElements.get('mobile-bottom-nav')){
         const cart=await response.json();
         if(request.signal.aborted||!Number.isInteger(cart.item_count))return;
         const badge=this.querySelector('[data-dock-cart-count]');
-        badge.textContent=String(cart.item_count);
-        badge.hidden=cart.item_count===0;
+        if(badge){badge.textContent=String(cart.item_count);badge.hidden=cart.item_count===0;}
         const link=this.querySelector('[data-dock-cart]');
-        link.setAttribute('aria-label',link.dataset.cartLabel+(cart.item_count?': '+cart.item_count:''));
+        if(link)link.setAttribute('aria-label',link.dataset.cartLabel+(cart.item_count?': '+cart.item_count:''));
       }catch{}
     }
     disconnectedCallback(){

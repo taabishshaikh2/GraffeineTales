@@ -1,0 +1,331 @@
+<dialog class="gt-wishlist-dialog" data-wishlist-dialog aria-labelledby="GtWishlistTitle">
+  <div class="gt-wishlist__header">
+    <h2 id="GtWishlistTitle">Your Wishlist <span class="gt-wishlist__count" data-wishlist-dialog-count></span></h2>
+    <button type="button" class="gt-wishlist__close" data-wishlist-close aria-label="Close wishlist">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="gt-wishlist__body" data-wishlist-body>
+    <p class="gt-wishlist__state" data-wishlist-empty>Your wishlist is empty. Tap the heart icon on any product to save it here.</p>
+    <ul class="gt-wishlist__list" data-wishlist-list hidden></ul>
+  </div>
+</dialog>
+
+<style>
+  .gt-wishlist-dialog {
+    width: min(460px, calc(100vw - 24px));
+    max-height: min(82vh, 680px);
+    padding: 0;
+    margin: auto;
+    border: 1px solid #e6d9c1;
+    border-radius: 20px;
+    background: #f8f5ed;
+    color: #333333;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+  }
+  .gt-wishlist-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .gt-wishlist-dialog::backdrop {
+    background: rgba(24, 22, 20, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  .gt-wishlist__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e6d9c1;
+    background: #ffffff;
+  }
+  .gt-wishlist__header h2 {
+    margin: 0;
+    font: var(--font-heading-weight, 400) 22px/1.2 var(--font-heading-family, serif);
+    color: #333333;
+  }
+  .gt-wishlist__count {
+    font: 500 13px/1 var(--font-body-family, sans-serif);
+    color: #786b5c;
+    margin-left: 6px;
+  }
+  .gt-wishlist__close {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e6d9c1;
+    border-radius: 50%;
+    background: #faf8f2;
+    color: #333333;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .gt-wishlist__body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .gt-wishlist__state {
+    margin: 24px 0;
+    text-align: center;
+    font: 400 14px/1.6 var(--font-body-family, sans-serif);
+    color: #786b5c;
+  }
+  .gt-wishlist__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gt-wishlist__item {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #e6d9c1;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+  .gt-wishlist__thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8f5ed;
+    display: block;
+  }
+  .gt-wishlist__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gt-wishlist__info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gt-wishlist__title {
+    font: 600 14px/1.3 var(--font-body-family, sans-serif);
+    color: #1a1614;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .gt-wishlist__prices {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-family: var(--font-body-family, sans-serif);
+  }
+  .gt-wishlist__price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1614;
+  }
+  .gt-wishlist__compare {
+    font-size: 11.5px;
+    color: #8b8580;
+    text-decoration: line-through;
+  }
+  .gt-wishlist__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .gt-wishlist__btn {
+    border: 0;
+    border-radius: 999px;
+    background: #333333;
+    color: #e2d8bf;
+    font: 600 11.5px/1 var(--font-body-family, sans-serif);
+    padding: 8px 14px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gt-wishlist__btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .gt-wishlist__remove {
+    border: 1px solid #e6d9c1;
+    border-radius: 999px;
+    background: transparent;
+    color: #786b5c;
+    font: 500 11.5px/1 var(--font-body-family, sans-serif);
+    padding: 7px 11px;
+    cursor: pointer;
+  }
+  @media (max-width: 749px) {
+    .gt-wishlist-dialog {
+      width: 100vw;
+      max-width: 100vw;
+      max-height: 82dvh;
+      margin: auto 0 0;
+      border-radius: 20px 20px 0 0;
+    }
+  }
+</style>
+
+<script>
+  (function initWishlistDialog() {
+    const dialog = document.querySelector('[data-wishlist-dialog]');
+    if (!dialog) return;
+    const list = dialog.querySelector('[data-wishlist-list]');
+    const empty = dialog.querySelector('[data-wishlist-empty]');
+    const countEl = dialog.querySelector('[data-wishlist-dialog-count]');
+    const root = window.Shopify?.routes?.root || '/';
+    const currency = {{ cart.currency.iso_code | default: shop.currency | json }};
+
+    const getHandles = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem('graffeine-wishlist') || '[]');
+        return Array.isArray(raw) ? [...new Set(raw.filter(h => typeof h === 'string' && /^[a-z0-9-]+$/.test(h)))] : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saveHandles = (handles) => {
+      try { localStorage.setItem('graffeine-wishlist', JSON.stringify(handles)); } catch {}
+      document.dispatchEvent(new CustomEvent('atelier:wishlist:update'));
+    };
+
+    const formatMoney = (cents) => {
+      try {
+        return new Intl.NumberFormat(document.documentElement.lang || 'en-IN', { style: 'currency', currency, maximumFractionDigits: 2 }).format(cents / 100);
+      } catch {
+        return '₹' + (cents / 100).toFixed(0);
+      }
+    };
+
+    const escapeHtml = (str) => String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    const render = async () => {
+      const handles = getHandles();
+      countEl.textContent = handles.length ? `(${handles.length})` : '';
+      if (!handles.length) {
+        list.hidden = true;
+        list.replaceChildren();
+        empty.hidden = false;
+        empty.textContent = 'Your wishlist is empty. Tap the heart icon on any product to save it here.';
+        return;
+      }
+      empty.hidden = false;
+      empty.textContent = 'Loading saved items…';
+      list.hidden = true;
+
+      const products = (await Promise.all(handles.map(async (handle) => {
+        try {
+          const res = await fetch(`${root}products/${encodeURIComponent(handle)}.js`);
+          return res.ok ? await res.json() : null;
+        } catch {
+          return null;
+        }
+      }))).filter(Boolean);
+
+      if (!products.length) {
+        empty.textContent = 'Your saved items are currently unavailable.';
+        list.hidden = true;
+        return;
+      }
+
+      list.innerHTML = products.map((product) => {
+        const variant = product.variants?.find(v => v.available) || product.variants?.[0];
+        const price = variant?.price ?? product.price ?? 0;
+        const compare = variant?.compare_at_price ?? product.compare_at_price ?? 0;
+        const hasCompare = compare > price;
+        const canQuickAdd = product.available && variant?.available && !product.requires_selling_plan && product.variants?.length === 1;
+        const img = product.featured_image || variant?.featured_image?.src || '';
+        const action = !product.available
+          ? `<button type="button" class="gt-wishlist__btn" disabled>Out of Stock</button>`
+          : canQuickAdd
+            ? `<button type="button" class="gt-wishlist__btn" data-wishlist-add="${variant.id}">Add to Cart</button>`
+            : `<a class="gt-wishlist__btn" href="${escapeHtml(product.url)}">View Product</a>`;
+
+        return `<li class="gt-wishlist__item">
+          <a class="gt-wishlist__thumb" href="${escapeHtml(product.url)}">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(product.title)}" width="72" height="72" loading="lazy">` : ''}</a>
+          <div class="gt-wishlist__info">
+            <a class="gt-wishlist__title" href="${escapeHtml(product.url)}">${escapeHtml(product.title)}</a>
+            <div class="gt-wishlist__prices">
+              <span class="gt-wishlist__price">${escapeHtml(formatMoney(price))}</span>
+              ${hasCompare ? `<s class="gt-wishlist__compare">${escapeHtml(formatMoney(compare))}</s>` : ''}
+            </div>
+            <div class="gt-wishlist__actions">
+              ${action}
+              <button type="button" class="gt-wishlist__remove" data-wishlist-remove="${escapeHtml(product.handle)}">Remove</button>
+            </div>
+          </div>
+        </li>`;
+      }).join('');
+
+      empty.hidden = true;
+      list.hidden = false;
+    };
+
+    const origShowModal = dialog.showModal?.bind(dialog);
+    if (origShowModal) {
+      dialog.showModal = function() {
+        render();
+        origShowModal();
+      };
+    }
+
+    dialog.addEventListener('click', async (e) => {
+      if (e.target === dialog || e.target.closest('[data-wishlist-close]')) {
+        dialog.close();
+        return;
+      }
+      const removeBtn = e.target.closest('[data-wishlist-remove]');
+      if (removeBtn) {
+        const next = getHandles().filter(h => h !== removeBtn.dataset.wishlistRemove);
+        saveHandles(next);
+        render();
+        return;
+      }
+      const addBtn = e.target.closest('[data-wishlist-add]');
+      if (addBtn && !addBtn.disabled) {
+        addBtn.disabled = true;
+        const oldText = addBtn.textContent;
+        addBtn.textContent = 'Adding…';
+        try {
+          const drawer = document.querySelector('cart-drawer');
+          const sections = drawer?.getSectionsToRender?.().map(s => s.id) || ['cart-drawer', 'cart-icon-bubble'];
+          const res = await fetch(`${root}cart/add.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: Number(addBtn.dataset.wishlistAdd), quantity: 1 }], sections, sections_url: location.pathname })
+          });
+          const data = await res.json();
+          if (res.ok && drawer) {
+            dialog.close();
+            if (data.sections?.['cart-drawer']) drawer.renderContents(data);
+            else { await drawer.refresh(); drawer.open(); }
+          }
+          document.dispatchEvent(new CustomEvent('atelier:cart:update', { detail: data }));
+        } catch {
+        } finally {
+          addBtn.disabled = false;
+          addBtn.textContent = oldText;
+        }
+      }
+    });
+
+    document.addEventListener('atelier:wishlist:update', () => {
+      if (dialog.open) render();
+    });
+  })();
+</script>

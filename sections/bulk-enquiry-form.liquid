@@ -52,7 +52,8 @@
     --bulk-muted: #CFCAC0;
     --bulk-placeholder: rgba(255, 255, 255, 0.34);
     --bulk-border: rgba(255, 255, 255, 0.09);
-    --bulk-accent: {{ s.button_color | default: '#EE9A90' }};
+    --bulk-accent: {{ s.button_color | default: '#333333' }};
+    --bulk-btn-text: {{ s.button_text_color | default: '#E2D8BF' }};
     --bulk-required: #E88378;
 
     background-color: var(--bulk-bg);
@@ -473,10 +474,10 @@
     gap: 8px;
     min-height: 40px;
     padding: 9px 20px;
-    border: 0;
+    border: 1px solid rgba(226, 216, 191, 0.4);
     border-radius: 6px;
     background: var(--bulk-accent);
-    color: #FFFFFF;
+    color: var(--bulk-btn-text);
     font-family: var(--font-body-family, sans-serif);
     font-size: 13.5px;
     font-weight: 600;
@@ -1545,7 +1546,13 @@
       "type": "color",
       "id": "button_color",
       "label": "Submit button colour",
-      "default": "#EE9A90"
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Submit button text colour",
+      "default": "#E2D8BF"
     },
     {
       "type": "range",

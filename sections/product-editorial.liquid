@@ -17,6 +17,62 @@
  assign adding_label = 'Adding…'
  assign added_label = 'Added to Cart'
  assign error_label = 'Could not add to bag'
+ assign sold_label = section.settings.sold_label | default: 'Out of Stock'
+ assign unavailable_label = section.settings.unavailable_label | default: 'Unavailable'
+ assign home_label = section.settings.home_label | default: 'Home'
+ assign shop_label = section.settings.shop_label | default: 'Shop'
+ assign gallery_label = section.settings.gallery_label | default: 'Product images'
+
+ assign is_wa_only = false
+ assign is_home_decor = false
+ assign is_personalised = false
+ assign is_magnet = false
+
+ assign p_type = product.type | downcase
+ assign p_title = product.title | downcase
+ assign p_handle = product.handle | downcase
+ if p_handle == 'aao-behen-chugli-karein-magnet' or p_title contains 'magnet' or p_type contains 'magnet'
+   assign is_magnet = true
+ endif
+ if p_type contains 'thread art' or p_title contains 'thread art' or p_type contains 'handkerchief' or p_title contains 'handkerchief' or p_type contains 'personalised illustration' or p_title contains 'personalised illustration' or p_type contains 'personalized illustration' or p_title contains 'personalized illustration'
+   assign is_wa_only = true
+ endif
+ if p_type contains 'decor' or p_title contains 'coaster' or p_title contains 'hoop' or p_title contains 'plaque' or p_type contains 'home decor'
+   assign is_home_decor = true
+ endif
+ if p_type contains 'personali' or p_title contains 'personali' or p_title contains 'custom' or p_title contains 'thread art'
+   assign is_personalised = true
+ endif
+ for col in product.collections
+   assign c_h = col.handle | downcase
+   assign c_t = col.title | downcase
+   if c_h contains 'thread-art' or c_t contains 'thread art' or c_h contains 'handkerchief' or c_t contains 'handkerchief' or c_h contains 'personalised-illustration' or c_h contains 'personalized-illustration' or c_t contains 'personalised illustration' or c_t contains 'personalized illustration'
+     assign is_wa_only = true
+   endif
+   if c_h contains 'decor' or c_h contains 'home-decor'
+     assign is_home_decor = true
+   endif
+   if c_h contains 'personali'
+     assign is_personalised = true
+   endif
+ endfor
+ for tag in product.tags
+   assign t_d = tag | downcase
+   if t_d contains 'wa-only' or t_d contains 'whatsapp-only' or t_d contains 'thread art' or t_d contains 'thread-art' or t_d contains 'handkerchief' or t_d contains 'personalised illustration' or t_d contains 'personalized illustration'
+     assign is_wa_only = true
+   endif
+   if t_d contains 'decor' or t_d contains 'home-decor'
+     assign is_home_decor = true
+   endif
+   if t_d contains 'personali' or t_d contains 'custom'
+     assign is_personalised = true
+   endif
+ endfor
+ if is_magnet
+   assign is_wa_only = false
+ endif
+
+ assign wa_target_phone = settings.whatsapp_number | default: section.settings.whatsapp_number | default: '919609583434' | remove: '+' | remove: ' ' | remove: '-'
 %}
 <atelier-product-showcase class="atelier-pdp-cart" data-currency="{{ cart.currency.iso_code | escape }}" data-adding-label="{{ adding_label | escape }}" data-added-label="{{ added_label | escape }}" data-error-label="{{ error_label | escape }}">
 <product-hero class="atelier-pdp" data-compact-money="{{ section.settings.compact_money }}" data-currency-symbol="{{ section.settings.currency_symbol | escape }}" data-show-compare="{{ section.settings.show_compare }}" data-show-saving="{{ section.settings.show_saving }}" data-section-id="{{ section.id }}" data-currency="{{ cart.currency.iso_code | escape }}" data-add-label="{{ section.settings.add_label | escape }}" data-sold-label="{{ sold_label | escape }}" data-unavailable-label="{{ unavailable_label | escape }}" style="--pdp-coffee:{{ section.settings.coffee }};--pdp-background:{{ section.settings.background }};--pdp-sand:{{ section.settings.sand }};--pdp-clay:{{ section.settings.clay }};--pdp-width:{{ section.settings.width }}px;--pdp-text:{{ section.settings.text_color }};--pdp-button:{{ section.settings.button_background }};--pdp-button-text:{{ section.settings.button_text }};--pdp-gallery-radius:{{ section.settings.gallery_radius }}px;--pdp-button-radius:{{ section.settings.button_radius }}px;--pdp-gap:{{ section.settings.column_gap }}px;--pdp-top:{{ section.settings.padding_top }}px;--pdp-bottom:{{ section.settings.padding_bottom }}px;--pdp-mobile-top:{{ section.settings.mobile_padding_top | default: 16 }}px;--pdp-mobile-bottom:{{ section.settings.mobile_padding_bottom | default: 40 }}px;--pdp-title:{{ section.settings.title_size }}px;--pdp-mobile-title:{{ section.settings.mobile_title_size }}px;--pdp-fit:{{ section.settings.image_fit }};--pdp-purchase-background:{{ section.settings.purchase_background }};--pdp-purchase-border:{{ section.settings.purchase_border }};--pdp-purchase-radius:{{ section.settings.purchase_radius }}px;--pdp-purchase-padding:{{ section.settings.purchase_padding }}px;--pdp-desc-top:{{ section.settings.description_top_spacing | default: 24 }}px;--pdp-mobile-desc-top:{{ section.settings.mobile_description_top_spacing | default: 20 }}px">
@@ -37,10 +93,11 @@
      {% else %}<div class="atelier-pdp__slide">{{ 'product-1' | placeholder_svg_tag }}</div>{% endfor %}
     </div>
     {% if gallery.size > 1 %}
-     {% if section.settings.show_arrows %}<button class="atelier-pdp__arrow atelier-pdp__arrow--previous" type="button" data-gallery-direction="-1" aria-label="{{ section.settings.previous_label | escape }}">{% render 'product-detail-icon', name: 'arrow' %}</button>{% endif %}
-     {% if section.settings.show_arrows %}<button class="atelier-pdp__arrow atelier-pdp__arrow--next" type="button" data-gallery-direction="1" aria-label="{{ section.settings.next_label | escape }}">{% render 'product-detail-icon', name: 'arrow' %}</button>{% endif %}
-     {% if section.settings.show_dots %}<div class="atelier-pdp__dots">{% for media in gallery %}<button type="button" data-gallery-index="{{ forloop.index0 }}" aria-label="{{ section.settings.image_label | escape }} {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>{% endif %}
+     {% if section.settings.show_arrows %}<button class="atelier-pdp__arrow atelier-pdp__arrow--previous" type="button" data-gallery-direction="-1" aria-label="{{ section.settings.previous_label | default: 'Previous image' | escape }}">{% render 'product-detail-icon', name: 'arrow' %}</button>{% endif %}
+     {% if section.settings.show_arrows %}<button class="atelier-pdp__arrow atelier-pdp__arrow--next" type="button" data-gallery-direction="1" aria-label="{{ section.settings.next_label | default: 'Next image' | escape }}">{% render 'product-detail-icon', name: 'arrow' %}</button>{% endif %}
+     {% if section.settings.show_dots %}<div class="atelier-pdp__dots">{% for media in gallery %}<button type="button" data-gallery-index="{{ forloop.index0 }}" aria-label="{{ section.settings.image_label | default: 'Image' | escape }} {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>{% endif %}
     {% endif %}
+    <button type="button" class="atelier-product-card__wishlist atelier-pdp__wishlist" data-wishlist-toggle="{{ product.handle | escape }}" aria-pressed="false" aria-label="Add to wishlist: {{ product.title | escape }}">{% render 'header-icon', name: 'heart' %}</button>
    </div>
    {% if gallery.size > 1 and section.settings.show_thumbnails %}<div class="atelier-pdp__thumbnails" aria-label="{{ gallery_label | escape }}">{% for media in gallery %}<button type="button" data-gallery-index="{{ forloop.index0 }}"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ section.settings.image_label | escape }} {{ forloop.index }}">{{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: media.alt }}</button>{% endfor %}</div>{% endif %}
 
@@ -174,7 +231,17 @@
            endif
          endfor
 
-         # 6. Fallback swatch color
+         # 6. Variant image fallback for non-swatch options (e.g., Type: Plain / Line + Dotted)
+         if use_swatches == false and swatch_image == blank
+           for opt_variant in product.variants
+             if opt_variant.options[option_index] == option_text and opt_variant.featured_media.preview_image != blank
+               assign swatch_image = opt_variant.featured_media.preview_image
+               break
+             endif
+           endfor
+         endif
+
+         # 7. Fallback swatch color
          if swatch_color == blank
            assign swatch_color = section.settings.coffee | default: '#4D351D'
          endif
@@ -187,7 +254,11 @@
            </span>
            <span class="visually-hidden">{{ option_text | escape }}</span>
          {% else %}
-           <span class="atelier-pdp__layout-icon">{% render 'product-detail-icon', name: option_icon %}</span>
+           {% if swatch_image != blank %}
+             <img class="atelier-pdp__choice-thumb" src="{{ swatch_image | image_url: width: 120 }}" alt="" width="40" height="40" loading="lazy">
+           {% else %}
+             <span class="atelier-pdp__layout-icon">{% render 'product-detail-icon', name: option_icon %}</span>
+           {% endif %}
            <span class="atelier-pdp__choice-copy">
              <strong>{{ display_main | escape }}</strong>
              {% if option_note != blank %}<small>{{ option_note | escape }}</small>{% endif %}
@@ -201,52 +272,37 @@
       </fieldset>
      {% endfor %}
     {% endunless %}
-    {% if product.selling_plan_groups.size > 0 %}<label class="atelier-pdp__plan">{{ section.settings.plan_label | escape }}<select name="selling_plan">{% unless product.requires_selling_plan %}<option value="">{{ section.settings.one_time_label | escape }}</option>{% endunless %}{% for group in product.selling_plan_groups %}{% for plan in group.selling_plans %}<option value="{{ plan.id }}">{{ plan.name | escape }}</option>{% endfor %}{% endfor %}</select></label>{% endif %}
-    <div class="atelier-pdp__buy-row">
-     <div class="atelier-pdp__quantity"{% unless section.settings.show_quantity %} hidden{% endunless %}><button type="button" data-pdp-step="-1" aria-label="{{ section.settings.decrease_label | escape }}">−</button><input type="number" name="quantity" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}" value="{{ current_variant.quantity_rule.min | default: 1 }}"{% if current_variant.quantity_rule.max %} max="{{ current_variant.quantity_rule.max }}"{% endif %} aria-label="{{ section.settings.quantity_label | escape }}"><button type="button" data-pdp-step="1" aria-label="{{ section.settings.increase_label | escape }}">+</button></div>
-     <button type="submit" class="atelier-pdp__add{% if section.settings.shimmer %} atelier-pdp__add--shimmer{% endif %}" data-pdp-add data-preserve-button-content{% unless current_variant.available %} disabled{% endunless %}>{% render 'product-detail-icon', name: 'bag' %}<span>{% if current_variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ sold_label | escape }}{% endif %}</span></button>
-    </div>
-    {% if section.settings.dynamic_checkout %}<div class="atelier-pdp__express">{{ form | payment_button }}</div>{% endif %}
+    {% unless is_wa_only %}
+      {% if product.selling_plan_groups.size > 0 %}<label class="atelier-pdp__plan">{{ section.settings.plan_label | escape }}<select name="selling_plan">{% unless product.requires_selling_plan %}<option value="">{{ section.settings.one_time_label | escape }}</option>{% endunless %}{% for group in product.selling_plan_groups %}{% for plan in group.selling_plans %}<option value="{{ plan.id }}">{{ plan.name | escape }}</option>{% endfor %}{% endfor %}</select></label>{% endif %}
+      <div class="atelier-pdp__buy-row">
+       <div class="atelier-pdp__quantity"{% unless section.settings.show_quantity %} hidden{% endunless %}><button type="button" data-pdp-step="-1" aria-label="{{ section.settings.decrease_label | default: 'Decrease quantity' | escape }}">−</button><input type="number" name="quantity" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}" value="{{ current_variant.quantity_rule.min | default: 1 }}"{% if current_variant.quantity_rule.max %} max="{{ current_variant.quantity_rule.max }}"{% endif %} aria-label="{{ section.settings.quantity_label | default: 'Quantity' | escape }}"><button type="button" data-pdp-step="1" aria-label="{{ section.settings.increase_label | default: 'Increase quantity' | escape }}">+</button></div>
+       <button type="submit" class="atelier-pdp__add{% if section.settings.shimmer %} atelier-pdp__add--shimmer{% endif %}" data-pdp-add data-preserve-button-content{% unless current_variant.available %} disabled{% endunless %}>{% render 'product-detail-icon', name: 'bag' %}<span>{% if current_variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ sold_label | escape }}{% endif %}</span></button>
+      </div>
+      {% if section.settings.dynamic_checkout %}<div class="atelier-pdp__express"{% unless current_variant.available %} hidden{% endunless %}>{{ form | payment_button }}</div>{% endif %}
+    {% endunless %}
    {% endform %}
-   {% liquid
-     assign is_home_decor = false
-     assign is_personalised = false
-
-     assign p_type = product.type | downcase
-     assign p_title = product.title | downcase
-     if p_type contains 'decor' or p_title contains 'coaster' or p_title contains 'hoop' or p_title contains 'plaque' or p_type contains 'home decor'
-       assign is_home_decor = true
-     endif
-     if p_type contains 'personali' or p_title contains 'personali' or p_title contains 'custom' or p_title contains 'thread art'
-       assign is_personalised = true
-     endif
-     for col in product.collections
-       assign c_h = col.handle | downcase
-       if c_h contains 'decor' or c_h contains 'home-decor'
-         assign is_home_decor = true
-       endif
-       if c_h contains 'personali'
-         assign is_personalised = true
-       endif
-     endfor
-     for tag in product.tags
-       assign t_d = tag | downcase
-       if t_d contains 'decor' or t_d contains 'home-decor'
-         assign is_home_decor = true
-       endif
-       if t_d contains 'personali' or t_d contains 'custom'
-         assign is_personalised = true
-       endif
-     endfor
-
-     assign wa_target_phone = settings.whatsapp_number | default: section.settings.whatsapp_number | default: '919609583434' | remove: '+' | remove: ' ' | remove: '-'
-   %}
-   {% if is_home_decor %}
+   {% if is_wa_only %}
+     {% assign wa_only_msg = 'Hi Graffeine Tales! I would like to order / personalise ' | append: product.title | append: ' (' | append: canonical_url | append: ')' | url_encode %}
+     <div class="atelier-pdp__upsell-wa">
+       <a href="https://wa.me/{{ wa_target_phone }}?text={{ wa_only_msg }}" target="_blank" rel="noopener noreferrer" class="atelier-pdp__wa-btn atelier-pdp__wa-btn--only" aria-label="Order / Personalise on WhatsApp">
+         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.9 11.9 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9a11.83 11.83 0 0 0 1.62 6L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.48h.01c6.56 0 11.9-5.34 11.9-11.9a11.8 11.8 0 0 0-3.45-8.45zM12.06 21.82h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.73.98 1-3.64-.23-.37a9.84 9.84 0 0 1-1.51-5.3c0-5.45 4.44-9.89 9.89-9.89a9.8 9.8 0 0 1 7 2.89 9.8 9.8 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9z"/></svg>
+         <span>Order / Personalise on WhatsApp</span>
+       </a>
+     </div>
+   {% elsif is_magnet %}
+     {% assign mag_msg = 'Hi Graffeine Tales! I want to customise ' | append: product.title | append: ' (' | append: canonical_url | append: ')' | url_encode %}
+     <div class="atelier-pdp__upsell-wa">
+       <a href="https://wa.me/{{ wa_target_phone }}?text={{ mag_msg }}" target="_blank" rel="noopener noreferrer" class="atelier-pdp__wa-btn atelier-pdp__wa-btn--pers" aria-label="Customise on WhatsApp">
+         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.9 11.9 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9a11.83 11.83 0 0 0 1.62 6L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.48h.01c6.56 0 11.9-5.34 11.9-11.9a11.8 11.8 0 0 0-3.45-8.45zM12.06 21.82h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.73.98 1-3.64-.23-.37a9.84 9.84 0 0 1-1.51-5.3c0-5.45 4.44-9.89 9.89-9.89a9.8 9.8 0 0 1 7 2.89 9.8 9.8 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9z"/></svg>
+         <span>Customise on WhatsApp</span>
+       </a>
+     </div>
+   {% elsif is_home_decor %}
      {% assign decor_msg = 'Hi Graffeine Tales! I am interested in custom home decor for ' | append: product.title | append: ' (' | append: canonical_url | append: ')' | url_encode %}
      <div class="atelier-pdp__upsell-wa">
-       <a href="https://wa.me/{{ wa_target_phone }}?text={{ decor_msg }}" target="_blank" rel="noopener noreferrer" class="atelier-pdp__wa-btn atelier-pdp__wa-btn--decor" aria-label="Customise / Order on WhatsApp">
+       <a href="https://wa.me/{{ wa_target_phone }}?text={{ decor_msg }}" target="_blank" rel="noopener noreferrer" class="atelier-pdp__wa-btn atelier-pdp__wa-btn--decor" aria-label="Customise on WhatsApp">
          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.9 11.9 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9a11.83 11.83 0 0 0 1.62 6L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.48h.01c6.56 0 11.9-5.34 11.9-11.9a11.8 11.8 0 0 0-3.45-8.45zM12.06 21.82h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.73.98 1-3.64-.23-.37a9.84 9.84 0 0 1-1.51-5.3c0-5.45 4.44-9.89 9.89-9.89a9.8 9.8 0 0 1 7 2.89 9.8 9.8 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9z"/></svg>
-         <span>Customise / Order on WhatsApp</span>
+         <span>Customise on WhatsApp</span>
        </a>
      </div>
    {% elsif is_personalised %}
@@ -331,6 +387,7 @@
  <script type="application/json" data-variant-images>{% assign image_separator = '' %}{% for option_variant in product.variants %}{% if option_variant.featured_media != blank %}{{ image_separator }}{{ option_variant.id | append:'' | json }}:{"id":{{ option_variant.featured_media.id | json }}}{% assign image_separator = ',' %}{% endif %}{% endfor %}</script>
  <script type="application/json" data-product-variants>{{ product.variants | json }}</script>
  <script type="application/json" data-delivery-config>{"invalid":{{ section.settings.invalid_pincode | json }},"fallback":{{ section.settings.delivery_fallback | json }},"save":{{ section.settings.save_label | json }},"zones":[{% assign first_zone = true %}{% for block in section.blocks %}{% if block.type == 'delivery_zone' and block.settings.enabled != false %}{% unless first_zone %},{% endunless %}{"prefixes":{{ block.settings.prefixes | json }},"message":{{ block.settings.message | json }}}{% assign first_zone = false %}{% endif %}{% endfor %}]}</script>
+  {% unless is_wa_only %}
   <div class="atelier-pdp__sticky-bar" data-pdp-sticky-bar aria-hidden="true">
    <div class="atelier-pdp__sticky-container">
     <div class="atelier-pdp__sticky-product">
@@ -355,6 +412,7 @@
     </div>
    </div>
   </div>
+  {% endunless %}
 </product-hero>
 </atelier-product-showcase>
 <script type="application/ld+json">{{ product | structured_data }}</script>

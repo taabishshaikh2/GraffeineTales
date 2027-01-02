@@ -120,9 +120,8 @@ if(!customElements.get('product-hero')){
    const variant=this.variants.find(item=>item.options.every((value,index)=>value===options[index]));
    const button=this.querySelector('[data-pdp-add]');
    const id=this.form.querySelector('[name=id]');
-   id.value=variant?.id||'';
-   button.disabled=!variant?.available;
-   button.querySelector('span').textContent=variant?(variant.available?this.dataset.addLabel:this.dataset.soldLabel):this.dataset.unavailableLabel;
+   if(id)id.value=variant?.id||'';
+   if(button){button.disabled=!variant?.available;const span=button.querySelector('span');if(span)span.textContent=variant?(variant.available?(this.dataset.addLabel||'Add to Cart'):(this.dataset.soldLabel||'Out of Stock')):(this.dataset.unavailableLabel||'Unavailable');}
    const express=this.querySelector('.atelier-pdp__express');if(express)express.hidden=!variant?.available;
    if(!variant)return;
    this.querySelector('[data-pdp-price]').textContent=this.money(variant.price);
@@ -130,7 +129,7 @@ if(!customElements.get('product-hero')){
    const discounted=variant.compare_at_price>variant.price;compare.hidden=!discounted||this.dataset.showCompare==='false';save.hidden=!discounted||this.dataset.showSaving==='false';
    compare.textContent=discounted?this.money(variant.compare_at_price):'';
    save.textContent=discounted?(this.delivery.save||'SAVE')+' '+Math.round((variant.compare_at_price-variant.price)*100/variant.compare_at_price)+'%':'';
-   const quantity=this.form.elements.quantity;const rules=variant.quantity_rule||{min:1,increment:1};quantity.min=rules.min||1;quantity.step=rules.increment||1;if(rules.max)quantity.max=rules.max;else quantity.removeAttribute('max');quantity.value=rules.min||1;
+   const quantity=this.form?.elements?.quantity;const rules=variant.quantity_rule||{min:1,increment:1};if(quantity){quantity.min=rules.min||1;quantity.step=rules.increment||1;if(rules.max)quantity.max=rules.max;else quantity.removeAttribute('max');quantity.value=rules.min||1;}
    const url=new URL(location.href);url.searchParams.set('variant',variant.id);history.replaceState({},'',url);
    this.filterVariantGallery(variant);
    if (this.stickyBar && variant) {
@@ -155,7 +154,7 @@ if(!customElements.get('product-hero')){
      if (sBtn) {
        sBtn.disabled = !variant.available;
        const textSpan = sBtn.querySelector('[data-sticky-btn-text]');
-       if (textSpan) textSpan.textContent = variant.available ? this.dataset.addLabel : this.dataset.soldLabel;
+       if (textSpan) textSpan.textContent = variant.available ? (this.dataset.addLabel || 'Add to Cart') : (this.dataset.soldLabel || 'Out of Stock');
      }
    }
    this.form.dispatchEvent(new Event('change',{bubbles:true}));

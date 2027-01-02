@@ -384,3 +384,76 @@ body.template-product #MainContent,
   width: 18px !important;
   height: 18px !important;
 }
+
+/* PDP gallery arrows, wishlist button, variant thumbs, and Buy Now button */
+.atelier-pdp__arrow {
+  z-index: 4 !important;
+}
+.atelier-pdp__wishlist {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 4 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  color: #333333 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+}
+.atelier-pdp__wishlist svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: transparent !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+}
+.atelier-pdp__wishlist[aria-pressed="true"] {
+  background: rgba(255, 241, 242, 0.92) !important;
+  color: #d94a60 !important;
+  border-color: rgba(255, 195, 204, 0.9) !important;
+}
+.atelier-pdp__wishlist[aria-pressed="true"] svg {
+  fill: #d94a60 !important;
+  stroke: #d94a60 !important;
+}
+.atelier-pdp__choice-thumb {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 8px !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+  border: 1px solid rgba(77, 53, 29, 0.14) !important;
+  background: #f8f5ed !important;
+}
+.atelier-pdp__express .shopify-payment-button__button--unbranded {
+  min-height: 50px !important;
+  border-radius: var(--pdp-button-radius, 12px) !important;
+  background: #e2d8bf !important;
+  color: #333333 !important;
+  border: 1px solid #333333 !important;
+  font: 600 14px var(--font-body-family, sans-serif) !important;
+}
+.atelier-pdp__express .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background: #d7caa9 !important;
+}
+@media (max-width: 749px) {
+  .atelier-pdp__option-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .atelier-pdp__choice-thumb {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .atelier-pdp__arrow {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}

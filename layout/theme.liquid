@@ -426,7 +426,8 @@
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
     <script src="{{ 'atelier-whatsapp.js' | asset_url }}" defer="defer"></script>
-  
+
+    {% render 'wishlist-drawer' %}
     {% render 'razorpay-magic-checkout' %}
   </body>
 </html>

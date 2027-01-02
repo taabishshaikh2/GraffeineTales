@@ -58,6 +58,14 @@
       {%- endif -%}
     }
   }
+  {%- unless section.settings.show_on_mobile -%}
+    @media (max-width: 749px) {
+      #shopify-section-{{ section.id }},
+      #gt-customizer-{{ section.id }} {
+        display: none !important;
+      }
+    }
+  {%- endunless -%}
 
   #gt-customizer-{{ section.id }} * {
     box-sizing: border-box;
@@ -1769,6 +1777,12 @@
     {
       "type": "header",
       "content": "Section Colors & Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show sticker customizer on mobile",
+      "default": false
     },
     {
       "type": "color",

@@ -137,7 +137,7 @@
         "feature_4jmRRe"
       ],
       "settings": {
-        "show_arrows": false,
+        "show_arrows": true,
         "show_dots": false,
         "show_thumbnails": true,
         "sticky_gallery": true,
@@ -151,7 +151,7 @@
         "add_label": "Add to Cart",
         "button_radius": 28,
         "shimmer": true,
-        "dynamic_checkout": false,
+        "dynamic_checkout": true,
         "show_delivery": false,
         "delivery_heading": "Estimated Delivery Date",
         "pincode_placeholder": "Enter your pincode",
