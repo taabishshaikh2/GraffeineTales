@@ -373,27 +373,31 @@
       "blocks": {
         "filter_M7wDMC": {
           "type": "filter",
-          "settings": {
-            "label": "Notebooks",
-            "collection": "notebooks"
-          }
-        },
-        "filter_bqb8xd": {
-          "type": "filter",
+          "name": "Coasters",
           "settings": {
             "label": "Coasters",
             "collection": "table-decor"
           }
         },
+        "filter_bqb8xd": {
+          "type": "filter",
+          "name": "Door Hangers",
+          "settings": {
+            "label": "Door Hangers",
+            "collection": "door-hangers"
+          }
+        },
         "filter_4dkaMR": {
           "type": "filter",
+          "name": "Notebooks",
           "settings": {
-            "label": "Home decor",
-            "collection": "home-decor"
+            "label": "Notebooks",
+            "collection": "notebooks"
           }
         },
         "filter_3y3UHD": {
           "type": "filter",
+          "name": "Bottles",
           "settings": {
             "label": "Bottles",
             "collection": "bottles"
@@ -402,8 +406,8 @@
         "filter_wdKNDL": {
           "type": "filter",
           "settings": {
-            "label": "Journals",
-            "collection": "journals"
+            "label": "To-Do List",
+            "collection": "spiral-to-do-lists"
           }
         }
       },
