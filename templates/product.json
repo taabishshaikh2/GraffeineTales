@@ -34,7 +34,7 @@
           "type": "trust_badge",
           "settings": {
             "icon": "truck",
-            "text": "Free shipping above ₹999 per order",
+            "text": "Free shipping above ₹999",
             "icon_bg": "#333333",
             "icon_color": "#e2d8bf"
           }
