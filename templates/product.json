@@ -306,6 +306,7 @@
         "story_4",
         "story_5"
       ],
+      "disabled": true,
       "settings": {
         "use_current_product": true,
         "heading": "See it in Action.",
