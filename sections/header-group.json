@@ -33,7 +33,9 @@
         "show_line_separator": true,
         "show_social": false,
         "enable_country_selector": false,
-        "enable_language_selector": false
+        "enable_language_selector": false,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "header": {
@@ -75,7 +77,7 @@
         "search_collections_title": "Shop by category",
         "search_recent": true,
         "show_phone": false,
-        "phone": "919876543210",
+        "phone": "917044271744",
         "show_account": true,
         "show_account_mobile": false,
         "show_wishlist": true,
@@ -105,10 +107,12 @@
         "promo_bg": "#4d351d",
         "promo_text": "#ffffff",
         "m_show_contact": true,
-        "whatsapp": "919876543210",
+        "whatsapp": "917044271744",
         "m_hours": "Mon–Sat 10am–7pm",
         "drawer_menu": "",
-        "tagline": "Artful Things. Thoughtful Living."
+        "tagline": "Artful Things. Thoughtful Living.",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "mobile_bottom_nav": {
@@ -123,7 +127,9 @@
         "height": 56,
         "background": "#ffffff",
         "text": "#363638",
-        "active": "#927b53"
+        "active": "#927b53",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     }
   },
