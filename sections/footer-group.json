@@ -45,7 +45,7 @@
           "type": "benefit",
           "name": "Quirky, feel-good design.",
           "settings": {
-            "label": "Quirky, feel-good design.",
+            "label": "Quirky, feel-good design",
             "icon": "smile"
           }
         },
@@ -61,7 +61,7 @@
           "type": "benefit",
           "name": "Perfect for gifting",
           "settings": {
-            "label": "Perfect for gifting.",
+            "label": "Perfect for gifting",
             "icon": "gift"
           }
         },
