@@ -119,7 +119,7 @@
           "settings": {
             "title": "Stationaries",
             "image": "shopify://shop_images/Category_Strip-01.png",
-            "collection": "stationary",
+            "collection": "stationery",
             "link": "",
             "reference_image": "cat_stationaries.jpg",
             "image_position": "center"
