@@ -364,11 +364,12 @@
         "section_body_font": "theme_default"
       }
     },
-    "related-products": {
+    "atelier_related_products_pqi3Lt": {
       "type": "atelier-related-products",
+      "name": "FBT",
       "settings": {
-        "heading": "You May Also Like",
-        "collection": "bestsellers",
+        "heading": "Frequently Bought Together",
+        "collection": "all-products",
         "limit": 8,
         "link_label": "View All",
         "button_label": "Add to Cart",
@@ -396,11 +397,11 @@
         "section_body_font": "theme_default"
       }
     },
-    "atelier_related_products_pqi3Lt": {
+    "related-products": {
       "type": "atelier-related-products",
       "settings": {
-        "heading": "Frequently Bought Together",
-        "collection": "bestsellers",
+        "heading": "You May Also Like",
+        "collection": "all-products",
         "limit": 8,
         "link_label": "View All",
         "button_label": "Add to Cart",
@@ -435,7 +436,7 @@
     "video-gallery",
     "disclosures",
     "faqs",
-    "related-products",
-    "atelier_related_products_pqi3Lt"
+    "atelier_related_products_pqi3Lt",
+    "related-products"
   ]
 }
