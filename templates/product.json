@@ -395,6 +395,38 @@
         "section_heading_font": "theme_default",
         "section_body_font": "theme_default"
       }
+    },
+    "atelier_related_products_pqi3Lt": {
+      "type": "atelier-related-products",
+      "settings": {
+        "heading": "Frequently Bought Together",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "View All",
+        "button_label": "Add to Cart",
+        "show_category": true,
+        "show_wishlist": true,
+        "show_badges": true,
+        "show_compare": true,
+        "currency_symbol": "₹",
+        "store_money_format": false,
+        "width": 1400,
+        "gap": 28,
+        "radius": 18,
+        "heading_size": 34,
+        "padding_top": 44,
+        "padding_bottom": 44,
+        "show_divider": true,
+        "image_fit": "cover",
+        "background": "#f8f5ed",
+        "card_background": "#ffffff",
+        "text": "#242424",
+        "accent": "#8a6b40",
+        "border": "#e6d9c1",
+        "button_background": "#333333",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
+      }
     }
   },
   "order": [
@@ -403,6 +435,7 @@
     "video-gallery",
     "disclosures",
     "faqs",
-    "related-products"
+    "related-products",
+    "atelier_related_products_pqi3Lt"
   ]
 }
