@@ -34,7 +34,7 @@
           "type": "trust_badge",
           "settings": {
             "icon": "truck",
-            "text": "Flat shipping ₹99 per order",
+            "text": "Free shipping above ₹999 per order",
             "icon_bg": "#333333",
             "icon_color": "#e2d8bf"
           }
@@ -88,7 +88,7 @@
             "icon": "heart",
             "custom_icon": "shopify://shop_images/1.png",
             "text": "Quirky, feel-good design",
-            "icon_bg": "#FFFFFF",
+            "icon_bg": "#ffffff",
             "icon_color": "#c0392b"
           }
         },
@@ -98,7 +98,7 @@
             "icon": "heart",
             "custom_icon": "shopify://shop_images/3.png",
             "text": "&nbsp;Premium print quality&nbsp;",
-            "icon_bg": "#FFFFFF",
+            "icon_bg": "#ffffff",
             "icon_color": "#c0392b"
           }
         },
@@ -108,7 +108,7 @@
             "icon": "heart",
             "custom_icon": "shopify://shop_images/2.png",
             "text": "&nbsp;Perfect for gifting&nbsp;",
-            "icon_bg": "#FFFFFF",
+            "icon_bg": "#ffffff",
             "icon_color": "#c0392b"
           }
         },
@@ -118,7 +118,7 @@
             "icon": "heart",
             "custom_icon": "shopify://shop_images/4.png",
             "text": "&nbsp;Designed with love&nbsp;",
-            "icon_bg": "#FFFFFF",
+            "icon_bg": "#ffffff",
             "icon_color": "#c0392b"
           }
         }
@@ -185,7 +185,9 @@
         "text_color": "#363638",
         "button_background": "#333333",
         "button_text": "#e2d8bf",
-        "show_breadcrumb": false
+        "show_breadcrumb": false,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "preview": {
@@ -208,7 +210,9 @@
         "card_width": 840,
         "drag_back": "",
         "drag_next": "",
-        "show_counter": false
+        "show_counter": false,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "video-gallery": {
@@ -329,7 +333,9 @@
         "show_captions": true,
         "show_compare_price": true,
         "show_like": true,
-        "show_share": true
+        "show_share": true,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "disclosures": {
@@ -340,7 +346,9 @@
         "open_by_default": false,
         "color_scheme": "",
         "padding_top": 36,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "faqs": {
@@ -350,7 +358,9 @@
         "background": "#ffffff",
         "panel_background": "#faf8f2",
         "text": "#363638",
-        "width": 900
+        "width": 900,
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     },
     "related-products": {
@@ -380,7 +390,9 @@
         "text": "#242424",
         "accent": "#8a6b40",
         "border": "#e6d9c1",
-        "button_background": "#333333"
+        "button_background": "#333333",
+        "section_heading_font": "theme_default",
+        "section_body_font": "theme_default"
       }
     }
   },
